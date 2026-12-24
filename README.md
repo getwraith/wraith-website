@@ -51,8 +51,10 @@ assets. Docusaurus links and assets therefore live under
 
 ## Hero visual prompt
 
-`VISUAL_PROMPT.md` contains the Gemini prompts for generating the Wraith
-paper-craft hero illustration (dark primary and light variant).
+`VISUAL_PROMPT.md` contains the Gemini prompts used for the Wraith paper-craft
+hero illustration. The generated assets live at
+`assets/brand/hero-dark.jpeg` and `assets/brand/hero-light.jpeg` and switch with
+the site's dark/light theme.
 
 ## Brand and content notes
 

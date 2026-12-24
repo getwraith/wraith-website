@@ -92,102 +92,40 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero-illustrated" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--glow-a)" stop-opacity=".55"/>
-              <stop offset="100%" stop-color="var(--glow-a)" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="g2" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--glow-b)" stop-opacity=".45"/>
-              <stop offset="100%" stop-color="var(--glow-b)" stop-opacity="0"/>
-            </radialGradient>
-            <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-              <path d="M56 0H0V56" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
-            </pattern>
-            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--bg)" stop-opacity="0"/>
-              <stop offset="100%" stop-color="var(--bg)" stop-opacity=".92"/>
-            </linearGradient>
-          </defs>
-          <circle cx="1080" cy="110" r="420" fill="url(#g1)"/>
-          <circle cx="170" cy="330" r="430" fill="url(#g2)"/>
-          <rect width="1440" height="720" fill="url(#grid)" opacity=".55"/>
-          <g fill="none" stroke="var(--line-art)" stroke-width="1.2" opacity=".55">
-            <path d="M-40 610 C 180 520, 310 660, 520 590 S 880 470, 1110 560 S 1370 520, 1500 600"/>
-            <path d="M-40 650 C 200 560, 330 700, 548 628 S 900 510, 1130 600 S 1390 560, 1520 640"/>
-            <path d="M-40 565 C 160 480, 290 610, 500 548 S 850 430, 1080 520 S 1340 480, 1480 560"/>
-          </g>
-          <g fill="var(--teal)" opacity=".7">
-            <circle cx="240" cy="208" r="3"/><circle cx="1135" cy="252" r="3"/>
-            <circle cx="1288" cy="430" r="2.5"/><circle cx="402" cy="150" r="2"/>
-          </g>
-          <path d="M0 380 C 260 300, 520 420, 760 330 S 1220 180, 1440 290" fill="none" stroke="var(--teal)" stroke-width="1.2" stroke-dasharray="4 12" opacity=".35"/>
-          <rect y="440" width="1440" height="280" fill="url(#fade)"/>
-        </svg>
+        <img class="hero-bg hero-bg-dark" src="assets/brand/hero-dark.jpeg" alt="" width="1493" height="640" fetchpriority="high">
+        <img class="hero-bg hero-bg-light" src="assets/brand/hero-light.jpeg" alt="" width="1493" height="640" loading="lazy">
+        <div class="hero-veil"></div>
       </div>
 
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Self-hosted · MCP-first · Open source</p>
-            <h1 id="hero-title">Your agent builds the scraper.<br><span class="text-teal">Code does the scraping.</span></h1>
-            <p class="lede">Wraith is a private workspace where your MCP agent explores a site once, writes a repeatable recipe and workflow, then runs it as code — over Tor, on a schedule, delivering signed results to your tools.</p>
-            <div class="hero-cta">
-              <a class="btn btn-primary btn-lg" href="#quickstart">Get started free <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-              <a class="btn btn-secondary btn-lg" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> View on GitHub</a>
-            </div>
-            <div class="command-box hero-command">
-              <span class="command-prompt" aria-hidden="true">$</span>
-              <code>docker run -d --name wraith -p 8080:8080 -v wraith-data:/data ghcr.io/getwraith/wraith:latest</code>
-              <button class="copy-btn" type="button" data-copy aria-label="Copy quick start command">
-                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span class="copy-label">Copy</span>
-              </button>
-            </div>
-            <ul class="trust-list" aria-label="Project facts">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> MIT licensed</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Free forever</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No account required</li>
-            </ul>
-          </div>
-
-          <div class="hero-visual" aria-label="Wraith source recipe interface">
-            <div class="orbit orbit-one" aria-hidden="true"></div>
-            <div class="orbit orbit-two" aria-hidden="true"></div>
-            <div class="shot-window hero-window">
-              <div class="shot-bar">
-                <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="shot-title">Wraith · Sources / Scrape This Site — Countries</span>
-                <span class="shot-chip">http / tor</span>
-              </div>
-              <img src="assets/brand/readme-turtle-source.webp" alt="Wraith source recipe editor showing a repeatable Turtle countries scraper" width="1600" height="1111">
-            </div>
-            <div class="float-card float-agent">
-              <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-agent"></use></svg></span>
-              <span><strong>MCP agent</strong><small>Recipe built &amp; validated</small></span>
-              <span class="live-tick" aria-hidden="true"></span>
-            </div>
-            <div class="float-card float-tor">
-              <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-              <span><strong>Tor · isolated stream</strong><small>Fail closed, no fallback</small></span>
-            </div>
-            <div class="float-card float-webhook">
-              <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span>
-              <span><strong>Signed delivery</strong><small>HMAC · 200 OK</small></span>
-            </div>
-          </div>
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Self-hosted · MCP-first · Open source</p>
+        <h1 id="hero-title">Your agent builds the scraper.<br><span class="text-teal">Code does the scraping.</span></h1>
+        <p class="lede">Wraith is a private workspace where your MCP agent explores a site once, writes a repeatable recipe and workflow, then runs it as code — over Tor, on a schedule, delivering signed results to your tools.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#quickstart">Get started free <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> View on GitHub</a>
         </div>
+        <ul class="trust-list" aria-label="Project facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> MIT licensed</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Free forever</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No account required</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Docker in one command</li>
+        </ul>
+      </div>
+    </section>
 
+    <div class="stats-band">
+      <div class="container">
         <dl class="hero-stats" data-reveal>
-          <div><dt>1 container</dt><dd>web, API, MCP, scheduler, PostgreSQL, Tor, docs &amp; proxy in one image</dd></div>
+          <div><dt>1 container</dt><dd>web, API, MCP, scheduler, PostgreSQL, Tor, docs &amp; reverse proxy in one image</dd></div>
           <div><dt>37 MCP tools</dt><dd>inspect, build, preview, run, export and deliver from your own agent</dd></div>
           <div><dt>2 architectures</dt><dd>first-class <code>linux/amd64</code> and <code>linux/arm64</code> images</dd></div>
           <div><dt>0 paid tiers</dt><dd>every feature is in the open-source core. Free forever.</dd></div>
         </dl>
       </div>
-    </section>
+    </div>
 
     <section class="section why-section" id="why">
       <div class="container">
