@@ -31,7 +31,12 @@ docker compose --env-file .env -f compose.yaml up -d --build
 ```
 
 - Endpoint: `http://localhost:8765/mcp`
-- Transport: Streamable HTTP (stateful sessions)
+- Transport: Streamable HTTP, supporting the modern stateless protocol
+  (`2026-07-28`, `server/discover` + per-request metadata) and legacy
+  initialized sessions (`2025-06-18` and earlier) for existing clients
+- Security: `Host`/`Origin` headers are validated for DNS-rebinding
+  protection; authenticated MCP requests are rate limited per account
+  (default 120/minute via `WRAITH_MCP_RATE_LIMIT`; set `0` to disable)
 - Authentication: OAuth browser sign-in (including SSO) **or** static
   `Authorization: Bearer <personal token>`. Create personal tokens under
   **Settings → Your MCP access tokens**; every token inherits the owner's
@@ -87,10 +92,16 @@ skip sign-in, `--config <path>` to choose a file, `--print` to preview, or
 `--yes` for non-interactive setup. Codex and Mistral use `WRAITH_PAT` as an
 env reference and print the export line.
 
-`wraith doctor` / `wraith status` validates the app, MCP health and the personal
-token. Pass `--token`/`WRAITH_PAT` or `--client <id|auto>` to read the saved
-token from that client config without copying it by hand. `wraith uninstall --client <id|auto>` removes only the Wraith
-entry. Operational commands use the personal token over MCP:
+`wraith doctor` / `wraith status` validates the app, MCP health, the personal
+token, the negotiated MCP protocol version and the available tool count; add
+`--json` for machine-readable output. Pass `--token`/`WRAITH_PAT` or
+`--client <id|auto>` to read the saved token from that client config without
+copying it by hand. `wraith uninstall --client <id|auto>` removes only the
+Wraith entry. The CLI speaks the modern stateless MCP protocol first and falls
+back to legacy initialized sessions for older deployments, terminating legacy
+sessions after each command. Operational commands resolve the personal token
+from `--token`, `WRAITH_PAT`, `--client <id|auto>` or an automatically detected
+client config:
 
 ```bash
 wraith sources

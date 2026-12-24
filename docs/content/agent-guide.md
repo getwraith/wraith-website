@@ -103,13 +103,16 @@ fields, a previewed workflow and a job whose latest run is `success` (or
 | `retry_delivery` | `delivery_id` | requeues a failed/skipped job delivery using the stored run results |
 | `queue_status` | none | pending/sent delivery counts |
 
-Tool results are MCP structured content objects with matching JSON text. Tool
-failures return an MCP error result (`isError: true`) whose text is
-`{"ok": false, "error": "...", "error_type": "..."}`; treat the error as
-authoritative, explain the category to the operator in product terms and fix
-inputs before retrying. Do not retry destructive operations. Run error/warning
-fields are sanitized while scraped item content and samples pass through
-unchanged.
+Tool results are MCP structured content objects with matching JSON text. Tools
+carry standard MCP annotations (`readOnlyHint`, `destructiveHint`,
+`idempotentHint`, `openWorldHint`); treat delete tools and
+`rotate_channel_secret` as destructive and confirm them with the operator
+before calling. Tool failures return an MCP error result (`isError: true`)
+whose text is `{"ok": false, "error": "...", "error_type": "..."}`; treat the
+error as authoritative, explain the category to the operator in product terms
+and fix inputs before retrying. Do not retry destructive operations. Run
+error/warning fields are sanitized while scraped item content and samples pass
+through unchanged.
 
 ## Recipe reference (source)
 
