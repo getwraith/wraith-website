@@ -43,6 +43,17 @@ jobs:
           DOCS_PUBLIC_URL: https://getwraith.github.io
           DOCS_BASE_URL: /wraith-website/
         run: |
+          # Main's Docusaurus config supports DOCS_BASE_URL/DOCS_PUBLIC_URL; keep a
+          # fallback patch for deployments before that change lands on main.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('docusaurus.config.js')
+          s = p.read_text()
+          if 'DOCS_BASE_URL' not in s:
+              s = s.replace('url: "http://localhost:3001",', 'url: process.env.DOCS_PUBLIC_URL || "http://localhost:3001",')
+              s = s.replace('baseUrl: "/",', 'baseUrl: process.env.DOCS_BASE_URL || "/",')
+              p.write_text(s)
+          PY
           npm ci --no-audit --no-fund
           npm run build
 
