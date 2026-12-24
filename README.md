@@ -4,7 +4,9 @@ Marketing website for [Wraith](https://github.com/getwraith/wraith) — self-hos
 MCP-first web collection. Free and open source forever.
 
 The site is plain HTML, CSS and JavaScript with no build step or runtime
-dependencies. It is deployed to GitHub Pages by the workflow in
+dependencies. The documentation is built from the main
+[`getwraith/wraith`](https://github.com/getwraith/wraith) repository and hosted
+under `/docs/` on the same GitHub Pages site. Deployment is handled by
 `.github/workflows/pages.yml`.
 
 ## Local preview
@@ -13,6 +15,9 @@ dependencies. It is deployed to GitHub Pages by the workflow in
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+Docs are built from the main repository by CI. For local docs editing, run
+`npm start` in `wraith/services/docs/site` inside the main repository.
 
 ## Structure
 
@@ -31,6 +36,23 @@ once for the repository.
 The canonical URL currently points at `https://getwraith.github.io/wraith-website/`.
 If a custom domain is added, update the canonical/Open Graph URLs and add a
 `CNAME` file.
+
+## Docs integration
+
+`.github/workflows/pages.yml` checks out `getwraith/wraith`, builds
+`services/docs/site` with:
+
+- `DOCS_PUBLIC_URL=https://getwraith.github.io`
+- `DOCS_BASE_URL=/wraith-website/`
+
+then merges the generated docs at `/docs/`, keeping the site's own root page and
+assets. Docusaurus links and assets therefore live under
+`https://getwraith.github.io/wraith-website/docs/`.
+
+## Hero visual prompt
+
+`VISUAL_PROMPT.md` contains the Gemini prompts for generating the Wraith
+paper-craft hero illustration (dark primary and light variant).
 
 ## Brand and content notes
 

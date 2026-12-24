@@ -21,10 +21,54 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out website
+        uses: actions/checkout@v7
+
+      - name: Check out Wraith documentation source
+        uses: actions/checkout@v7
+        with:
+          repository: getwraith/wraith
+          ref: main
+          path: wraith
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: wraith/services/docs/site/package-lock.json
+
+      - name: Build documentation
+        working-directory: wraith/services/docs/site
+        env:
+          DOCS_PUBLIC_URL: https://getwraith.github.io
+          DOCS_BASE_URL: /wraith-website/
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Assemble static site
+        run: |
+          set -euo pipefail
+          rm -rf site
+          mkdir -p site/assets
+          cp index.html robots.txt sitemap.xml site/
+          cp -R assets/. site/assets/
+          cp -R wraith/services/docs/site/build/docs site/docs
+          cp -R wraith/services/docs/site/build/assets/. site/assets/
+          for dir in fonts img; do
+            if [ -d "wraith/services/docs/site/build/$dir" ]; then
+              cp -R "wraith/services/docs/site/build/$dir" "site/$dir"
+            fi
+          done
+          if [ -f wraith/services/docs/site/build/llms.txt ]; then
+            cp wraith/services/docs/site/build/llms.txt site/llms.txt
+          fi
+
       - uses: actions/configure-pages@v6
+
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: site
+
       - id: deployment
         uses: actions/deploy-pages@v5
