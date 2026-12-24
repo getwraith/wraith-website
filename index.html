@@ -118,7 +118,7 @@
     <div class="stats-band">
       <div class="container">
         <dl class="hero-stats" data-reveal>
-          <div><dt>1 container</dt><dd>web, API, MCP, scheduler, PostgreSQL, Tor, docs &amp; reverse proxy in one image</dd></div>
+          <div><dt>1 container</dt><dd>web, API, MCP, scheduler, PostgreSQL, Tor &amp; reverse proxy in one image</dd></div>
           <div><dt>37 MCP tools</dt><dd>inspect, build, preview, run, export and deliver from your own agent</dd></div>
           <div><dt>2 architectures</dt><dd>first-class <code>linux/amd64</code> and <code>linux/arm64</code> images</dd></div>
           <div><dt>0 paid tiers</dt><dd>every feature is in the open-source core. Free forever.</dd></div>
@@ -257,7 +257,7 @@ Do not create delivery channels or delete anything unless I ask.</code></pre>
     <span class="c-key">max</span>: <span class="c-str">"{{ inputs.max_items }}"</span></code></pre>
             </div>
             <div class="code-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" data-panel="docker" hidden>
-              <pre><code><span class="c-muted"># One image: web, API, MCP, scheduler, PostgreSQL, Tor, docs &amp; nginx</span>
+              <pre><code><span class="c-muted"># One image: web, API, MCP, scheduler, PostgreSQL, Tor &amp; nginx</span>
 docker run -d --name wraith -p 8080:8080 \
   -v wraith-data:/data \
   ghcr.io/getwraith/wraith:latest
@@ -474,7 +474,7 @@ wraith setup --client opencode \
           <article class="quick-card" data-reveal>
             <span class="step-num">1</span>
             <h3>Start Wraith</h3>
-            <p>One container with the web app, API, MCP server, scheduler, PostgreSQL, Tor, docs and nginx. Or use the quickstart Compose file below.</p>
+            <p>One container with the web app, API, MCP server, scheduler, PostgreSQL, Tor and nginx. Or use the quickstart Compose file below.</p>
             <div class="command-box">
               <code>docker run -d --name wraith -p 8080:8080 -v wraith-data:/data ghcr.io/getwraith/wraith:latest</code>
               <button class="copy-btn" type="button" data-copy aria-label="Copy docker run command"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span class="copy-label">Copy</span></button>
