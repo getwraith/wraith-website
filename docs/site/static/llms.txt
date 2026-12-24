@@ -14,7 +14,7 @@ Base URL: `https://getwraith.github.io/wraith-website` (docs at `/docs/`).
 - [Recipes and fields](https://getwraith.github.io/wraith-website/docs/extracting-fields): core vs custom fields, selectors, transforms/normalizers, JSON-LD extraction, browser pagination, JSON paths, renaming and exports.
 - [Workflows and jobs](https://getwraith.github.io/wraith-website/docs/workflow-language): YAML steps, Jinja sandbox, preview contract, runs and delivery.
 - [Data model](https://getwraith.github.io/wraith-website/docs/entities): sources, revisions, samples, items, workflows, jobs, runs, channels, deliveries.
-- [Agent reference](https://getwraith.github.io/wraith-website/docs/agent-guide): compact MCP tool contract, canonical build sequence, error handling and report format.
+- [Agent reference](https://getwraith.github.io/wraith-website/docs/agent-guide): compact MCP tool contract, canonical build sequence, error handling and report format. Tools return structured content and MCP `isError` failures; `run_job(wait=true)` correlates its run and treats `cancelled` as terminal; `browser_render` omits HTML unless `include_html=true`.
 - [Architecture](https://getwraith.github.io/wraith-website/docs/architecture): Mermaid service, run-flow, ER and module-boundary diagrams.
 
 ## Hard rules

@@ -69,7 +69,7 @@ fields, a previewed workflow and a job whose latest run is `success` (or
 | `list_sources` | none | sources with recipes, engines, schedules, status |
 | `get_source` | `source_id` | source, revisions, latest sample with full item values |
 | `fetch_page` | `url`, `include_html=false`, `max_chars=8000`, `egress_mode="tor"` | anonymous HTTP fetch with text, HTML (optional), links, DOM outline and counts |
-| `browser_render` | `url`, `wait_ms=1500`, `include_html=true`, `max_chars=8000`, `egress_mode="tor"` | stealth-browser render with text, HTML, DOM outline, consent/settle handling |
+| `browser_render` | `url`, `wait_ms=1500`, `include_html=false`, `max_chars=8000`, `egress_mode="tor"` | stealth-browser render with text, DOM outline, consent/settle handling; pass `include_html=true` only when raw HTML is needed |
 | `analyze_page` | `url`, `egress_mode="tor"` | analysis payload with candidate selectors, field names, notes and draft recipe |
 | `probe_recipe` | `url`, `recipe`, `engine="http"`, `egress_mode="tor"` | run a recipe without saving; returns count, route, warnings and sample items |
 | `inspect_dom` | `url`, `selector`, `render=false`, `wait_ms=1500`, `egress_mode="tor"` | matching DOM elements (tag, classes, id, text, HTML) |
@@ -86,8 +86,8 @@ fields, a previewed workflow and a job whose latest run is `success` (or
 | `update_job` | `job_id` + optional fields including `proxy_session` | revision created when workflow changes |
 | `delete_job` | `job_id` | destructive; explicit operator request only |
 | `preview_job` | `job_id`, `workflow=""`, `inputs={}` | preview against job source samples with sample freshness/timestamps and truncation warnings |
-| `run_job` | `job_id`, `wait=false`, `timeout=120`, `reprocess_existing=true`, `proxy_session=None` (optional per-run `rotate`/`sticky` override) | queues a manual run; default evaluates all current job items including already-stored ones; with `wait=true` polls to completion; otherwise poll `list_runs`/`get_run` |
-| `wait_for_run` | `run_id`, `timeout=120` | poll a run until success/partial/error/cancelled or timeout |
+| `run_job` | `job_id`, `wait=false`, `timeout=120`, `reprocess_existing=true`, `proxy_session=None` (optional per-run `rotate`/`sticky` override) | queues a manual run; default evaluates all current job items including already-stored ones; with `wait=true` correlates the result to this request and polls until success/partial/error/cancelled (or returns `timed_out=true`); otherwise poll `list_runs`/`get_run` |
+| `wait_for_run` | `run_id`, `timeout=120` | poll a run until success/partial/error/cancelled; on timeout returns the last observed run with `timed_out=true` |
 | `list_runs` | optional `job_id`, `source_id`, `limit=20` | run summaries |
 | `get_run` | `run_id` | run details, per-source outcomes, step stats, `egress_metrics` (requests, block/challenge rates, status counts) and workflow-selected items |
 | `list_job_results` | `job_id`, `limit=50` | latest run's selected results with full field values |

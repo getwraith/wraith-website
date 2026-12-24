@@ -403,11 +403,14 @@ recommended path; stdio is for local-only setups.
 10. `delete_source`, `delete_job`, `delete_channel` — only on explicit operator
     request; source/job/channel edits are versioned/audited, deletes are not.
 
-Tool failures return `{"ok": false, "error": "...", "error_type": "..."}`. Error
-categories are stable and non-sensitive (`timeout`, `blocked`, `unreachable`,
-`selector_not_found`, `empty_page`, `validation_error`, `not_found`,
-`permission_denied`, `conflict`, `run_failed`, `browser_render_failed`, and
-similar); internal route, proxy and infrastructure details are not exposed.
+Tools return MCP structured content objects (with matching JSON text). Tool
+failures use MCP error results (`isError: true`) whose text is
+`{"ok": false, "error": "...", "error_type": "..."}`. Error categories are stable
+and non-sensitive (`timeout`, `blocked`, `unreachable`, `selector_not_found`,
+`empty_page`, `validation_error`, `not_found`, `permission_denied`, `conflict`,
+`run_failed`, `browser_render_failed`, and similar); internal route, proxy and
+infrastructure details are not exposed, and run error/warning fields are
+sanitized while scraped content and samples pass through unchanged.
 
 Recommended agent prompt:
 
