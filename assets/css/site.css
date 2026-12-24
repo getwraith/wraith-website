@@ -592,10 +592,13 @@ code, pre { font-family: var(--mono); }
   display: block;
   object-fit: cover;
   object-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
-.hero-bg-light { display: none; }
-[data-theme="light"] .hero-bg-dark { display: none; }
-[data-theme="light"] .hero-bg-light { display: block; }
+.hero-bg-dark { opacity: 1; }
+.hero-bg-light { opacity: 0; }
+[data-theme="light"] .hero-bg-dark { opacity: 0; }
+[data-theme="light"] .hero-bg-light { opacity: 1; }
 .hero-veil { position: absolute; inset: 0; background: var(--hero-veil); }
 .hero-illustrated .hero-content {
   position: relative;
