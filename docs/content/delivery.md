@@ -145,6 +145,10 @@ def verify(secret: str, headers: dict, body: bytes, tolerance: int = 300) -> boo
 - **A signed webhook** to your own API, n8n/Zapier/Make, a data lake or a
   spreadsheet automation. Verify `X-Wraith-Signature` and dedupe with
   `X-Wraith-Delivery`.
+- **Reuse or move channels.** Duplicate a channel to get an independent copy
+  with a fresh signing secret, or transfer an unattached channel to another
+  workspace from its Delivery card (permissions in the target workspace are
+  checked).
 - **One channel per audience** (for example `#ops-alerts`, `#data-review`, or a
   per-customer webhook) and attach it to the jobs that should feed it.
 - **Outbound network path.** Channels use the instance's configured outbound

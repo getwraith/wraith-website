@@ -111,6 +111,34 @@ https://wraith.example.com/api/v1/auth/oidc/callback
 - Disabling a user in Settings takes effect on their next request. Deprovision
   by disabling the local user and/or removing the IdP group.
 - Set `OIDC_AUTO_PROVISION=0` to require an admin-created user first.
+- Optional `OIDC_ACTIVE_CLAIM` (for example `active`) disables a user and hands
+  their resources to workspace owners when the IdP marks the claim inactive.
+
+## SCIM provisioning and offboarding
+
+Set `WRAITH_SCIM_TOKEN` to enable the SCIM 2.0 Users endpoint at `/scim/v2`
+(also proxied by the web app). Send `Authorization: Bearer <WRAITH_SCIM_TOKEN>`
+from the IdP connector; when the variable is empty the endpoint returns 404.
+
+- `GET /scim/v2/Users` supports `userName eq "..."` filters and
+  `startIndex`/`count` pagination; `GET /scim/v2/Users/{id}` returns one user.
+- `POST /scim/v2/Users` creates a user with `userName`, `displayName`,
+  `emails`, and `active` (default true). Provisioned users have no local
+  password and are intended to sign in through SSO.
+- `PATCH` (SCIM PatchOp, `active: false`), `PUT` (`active: false`) or `DELETE`
+  disables the account, removes every workspace membership and transfers owned
+  sources, jobs and channels to the workspace owner or another workspace admin.
+  `active: true` re-enables the account and restores default workspace access.
+- `GET /scim/v2/ServiceProviderConfig` advertises PATCH/filter support.
+
+Wraith's global proxy pool and OIDC provider configuration remain
+instance-admin only: delegated workspace admins cannot use `/api/v1/proxies`
+or instance user-management routes.
+
+Sources, jobs and channels support **Duplicate** and **Transfer to workspace**
+actions on their detail pages. Transfers check permissions in the target
+workspace; sources/channels attached to jobs must be detached first, while a
+job transfer copies any referenced source/channel missing from the target.
 
 ## MCP authentication: OAuth, SSO and personal tokens
 
