@@ -1,22 +1,27 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+  <!-- impeccable-disable overused-font: Space Grotesk is the Wraith brand font -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wraith — Self-hosted, MCP-first web collection</title>
   <meta name="description" content="Wraith is a free, open-source workspace where your MCP agent builds repeatable scrapers once and code runs them over Tor, on a schedule, with signed delivery. Self-hosted in one container. No paid tier, ever.">
-  <meta name="theme-color" content="#080e11">
+  <meta name="theme-color" content="#070d10">
   <link rel="canonical" href="https://getwraith.github.io/wraith-website/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wraith">
   <meta property="og:title" content="Wraith — Your agent builds the scraper. Code does the scraping.">
   <meta property="og:description" content="Self-hosted, MCP-first web collection with anonymous egress, repeatable recipes and workflows, and signed delivery. Free and open source forever.">
   <meta property="og:url" content="https://getwraith.github.io/wraith-website/">
-  <meta property="og:image" content="https://getwraith.github.io/wraith-website/assets/brand/social-card.png">
+  <meta property="og:image" content="https://getwraith.github.io/wraith-website/assets/brand/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wraith: Your agent builds the scraper. Code does the scraping.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wraith — Your agent builds the scraper. Code does the scraping.">
   <meta name="twitter:description" content="Self-hosted, MCP-first web collection. Free and open source forever.">
-  <meta name="twitter:image" content="https://getwraith.github.io/wraith-website/assets/brand/social-card.png">
+  <meta name="twitter:image" content="https://getwraith.github.io/wraith-website/assets/brand/social-card.jpg">
+  <meta name="twitter:image:alt" content="Wraith: Your agent builds the scraper. Code does the scraping.">
   <link rel="icon" type="image/png" href="assets/brand/logo-wraith.png">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +31,6 @@
         var saved = localStorage.getItem('wraith-theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
       } catch (e) {}
-      document.documentElement.classList.add('js');
     })();
   </script>
   <link rel="stylesheet" href="assets/css/site.css">
@@ -44,18 +48,9 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7 9 3 3-3 3M13 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v4M8.5 12.5h.01M15.5 12.5h.01M9 16h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.1 2.1L15.2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3 3 0 0 1 0 5.6M18 20a5.6 5.6 0 0 0-2.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2.8 8.5 4.7v9L12 21.2l-8.5-4.7v-9L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m3.8 7.6 8.2 4.6 8.2-4.6M12 12.2v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.7 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 6.1-8.5 10.9-8.5 10.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   </svg>
 
   <header class="site-header" id="top">
@@ -66,10 +61,10 @@
       </a>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
-        <a href="#features">Features</a>
         <a href="#how-it-works">How it works</a>
+        <a href="#quickstart">Quick start</a>
         <a href="#demo">Demo</a>
-        <a href="#free">Free forever</a>
+        <a href="#features">Features</a>
         <a href="docs/">Docs</a>
       </nav>
 
@@ -78,7 +73,7 @@
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
         </button>
-        <a class="btn btn-small btn-header" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer">
+        <a class="btn btn-header" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer">
           <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
           <span>GitHub</span>
           <span class="star-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>Star</span>
@@ -94,14 +89,14 @@
   <main id="main">
     <section class="hero hero-illustrated" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
-        <img class="hero-bg hero-bg-dark" src="assets/brand/hero-dark.jpeg" alt="" width="1493" height="640" fetchpriority="high">
-        <img class="hero-bg hero-bg-light" src="assets/brand/hero-light.jpeg" alt="" width="1493" height="640" decoding="async">
+        <img class="hero-bg hero-bg-dark" src="assets/brand/hero-dark.webp" alt="" width="1493" height="640" fetchpriority="high">
+        <img class="hero-bg hero-bg-light" src="assets/brand/hero-light.webp" alt="" width="1493" height="640" decoding="async">
         <div class="hero-veil"></div>
       </div>
 
       <div class="container hero-content">
         <h1 id="hero-title">Your agent builds the scraper.<br><span class="text-teal">Code does the scraping.</span></h1>
-        <p class="lede">Wraith is a private workspace where your MCP agent explores a site once, writes a repeatable recipe and workflow, then runs it as code — over Tor, on a schedule, delivering signed results to your tools.</p>
+        <p class="lede">Your MCP agent works out a site once, writes a repeatable recipe and workflow, then Wraith runs it as code — over Tor, on a schedule, delivering signed results to your tools.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#quickstart">Get started free <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> View on GitHub</a>
@@ -109,53 +104,42 @@
         <ul class="trust-list" aria-label="Project facts">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> MIT licensed</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Free forever</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No account required</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Docker in one command</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No hosted sign-up</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> One Docker command</li>
         </ul>
       </div>
     </section>
 
-    <div class="stats-band">
-      <div class="container">
-        <dl class="hero-stats" data-reveal>
-          <div><dt>1 container</dt><dd>web, API, MCP, scheduler, PostgreSQL, Tor &amp; reverse proxy in one image</dd></div>
-          <div><dt>37 MCP tools</dt><dd>inspect, build, preview, run, export and deliver from your own agent</dd></div>
-          <div><dt>2 architectures</dt><dd>first-class <code>linux/amd64</code> and <code>linux/arm64</code> images</dd></div>
-          <div><dt>0 paid tiers</dt><dd>every feature is in the open-source core. Free forever.</dd></div>
-        </dl>
-      </div>
-    </div>
 
     <section class="section why-section" id="why">
       <div class="container">
-        <div class="section-head section-head-center" data-reveal>
-          <p class="eyebrow">Why Wraith</p>
+        <div class="section-head section-head-center">
           <h2>Scraping is tedious.<br>Paying a model to read every page is worse.</h2>
           <p class="section-lede">Every site has its own markup, quirks and defenses. Selectors break, JavaScript hides the data, and re-reading the same HTML on every run burns tokens on boilerplate. Wraith splits that work at the right point.</p>
         </div>
 
         <div class="why-grid">
-          <article class="why-card" data-reveal>
-            <span class="card-number">01</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
-            <h3>Sites are stubborn</h3>
+          <article class="why-card">
+            <div class="card-head">
+              <h3>Sites are stubborn</h3>
+            </div>
             <p>Class names change, content renders client-side, pagination and rate limits get in the way, and a scraper that worked last month quietly starts returning nothing.</p>
           </article>
-          <article class="why-card" data-reveal>
-            <span class="card-number">02</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-agent"></use></svg></span>
-            <h3>Agents understand pages</h3>
+          <article class="why-card">
+            <div class="card-head">
+              <h3>Agents understand pages</h3>
+            </div>
             <p>Give an LLM a URL and it can read the layout and pull the fields you need. But doing that for every page is slow, expensive, and wasteful when the site is already understood.</p>
           </article>
-          <article class="why-card why-card-accent" data-reveal>
-            <span class="card-number">03</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
-            <h3>Wraith splits the work</h3>
+          <article class="why-card why-card-accent">
+            <div class="card-head">
+              <h3>Wraith splits the work</h3>
+            </div>
             <p>Your agent reasons once to build a repeatable scraper. From then on, plain code collects the data — cheap, deterministic and schedulable — and the agent updates the recipe when the site changes.</p>
           </article>
         </div>
 
-        <div class="pull-quote" data-reveal>
+        <div class="pull-quote">
           <p>“Agent intelligence where it helps. Code where it belongs.”</p>
         </div>
       </div>
@@ -164,14 +148,13 @@
     <section class="section code-section" id="how-it-works">
       <div class="container">
         <div class="split-head">
-          <div data-reveal>
-            <p class="eyebrow">How it works</p>
+          <div>
             <h2>Reason once.<br>Run forever.</h2>
           </div>
-          <p class="section-lede" data-reveal>Your agent connects over MCP, explores the target and hand-writes a recipe and workflow. Wraith validates every step, runs it against cached samples and then executes it as code on your infrastructure. No black-box scraping service.</p>
+          <p class="section-lede">Your agent connects over MCP, explores the target and writes a recipe and workflow. Wraith validates every step, runs it against cached samples and then executes it as code on your infrastructure. No black-box scraping service.</p>
         </div>
 
-        <ol class="steps" data-reveal>
+        <ol class="steps">
           <li>
             <span class="step-num">1</span>
             <div><h3>Inspect over Tor</h3><p>Fetch pages, render JavaScript, analyse the DOM and probe selectors through the anonymity layer.</p></div>
@@ -190,18 +173,20 @@
           </li>
         </ol>
 
-        <div class="code-showcase" data-reveal>
-          <div class="code-tabs" role="tablist" aria-label="Example Wraith flows">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-prompt" id="tab-btn-prompt" data-tab="prompt">Agent prompt</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-recipe" id="tab-btn-recipe" data-tab="recipe">recipe.yaml</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-workflow" id="tab-btn-workflow" data-tab="workflow">workflow.yaml</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-docker" id="tab-btn-docker" data-tab="docker">Start Wraith</button>
+        <div class="code-showcase">
+          <div class="code-toolbar">
+            <div class="code-tabs" role="tablist" aria-label="Example Wraith flows">
+              <button class="code-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-prompt" id="tab-btn-prompt" data-tab="prompt">Agent prompt</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-recipe" id="tab-btn-recipe" data-tab="recipe" tabindex="-1">recipe.yaml</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-workflow" id="tab-btn-workflow" data-tab="workflow" tabindex="-1">workflow.yaml</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-docker" id="tab-btn-docker" data-tab="docker" tabindex="-1">Start Wraith</button>
+            </div>
             <button class="copy-btn code-copy" type="button" data-copy aria-label="Copy code">
               <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span class="copy-label">Copy</span>
             </button>
           </div>
           <div class="code-panels">
-            <div class="code-panel is-active" id="tab-prompt" role="tabpanel" aria-labelledby="tab-btn-prompt" data-panel="prompt">
+            <div class="code-panel is-active" id="tab-prompt" role="tabpanel" aria-labelledby="tab-btn-prompt" data-panel="prompt" tabindex="0">
               <pre><code><span class="c-muted"># In your MCP client — OpenCode, Claude Code, Codex, Cursor and more</span>
 Use Wraith MCP to build and verify a scraper for
 https://www.scrapethissite.com/pages/simple/.
@@ -215,7 +200,7 @@ https://www.scrapethissite.com/pages/simple/.
 
 Do not create delivery channels or delete anything unless I ask.</code></pre>
             </div>
-            <div class="code-panel" id="tab-recipe" role="tabpanel" aria-labelledby="tab-btn-recipe" data-panel="recipe" hidden>
+            <div class="code-panel" id="tab-recipe" role="tabpanel" aria-labelledby="tab-btn-recipe" data-panel="recipe" tabindex="0" hidden>
               <pre><code><span class="c-key">steps</span>:
   - <span class="c-key">goto</span>: .
   - <span class="c-key">wait_for</span>: body
@@ -233,7 +218,7 @@ Do not create delivery channels or delete anything unless I ask.</code></pre>
       <span class="c-key">transforms</span>: [number]
   <span class="c-key">max_items</span>: 50</code></pre>
             </div>
-            <div class="code-panel" id="tab-workflow" role="tabpanel" aria-labelledby="tab-btn-workflow" data-panel="workflow" hidden>
+            <div class="code-panel" id="tab-workflow" role="tabpanel" aria-labelledby="tab-btn-workflow" data-panel="workflow" tabindex="0" hidden>
               <pre><code><span class="c-key">version</span>: 1
 <span class="c-key">inputs</span>:
   <span class="c-key">max_items</span>: 20
@@ -256,7 +241,7 @@ Do not create delivery channels or delete anything unless I ask.</code></pre>
     <span class="c-key">type</span>: limit
     <span class="c-key">max</span>: <span class="c-str">"{{ inputs.max_items }}"</span></code></pre>
             </div>
-            <div class="code-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" data-panel="docker" hidden>
+            <div class="code-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" data-panel="docker" tabindex="0" hidden>
               <pre><code><span class="c-muted"># One image: web, API, MCP, scheduler, PostgreSQL, Tor &amp; nginx</span>
 docker run -d --name wraith -p 8080:8080 \
   -v wraith-data:/data \
@@ -273,205 +258,15 @@ wraith setup --client opencode \
       </div>
     </section>
 
-    <section class="section features-section" id="features">
-      <div class="container">
-        <div class="section-head section-head-center" data-reveal>
-          <p class="eyebrow">Batteries included</p>
-          <h2>Everything in the box.<br>Nothing behind a paywall.</h2>
-          <p class="section-lede">Wraith is built for real collection work, not a demo. Every feature below ships in the free, MIT-licensed core — no Pro edition, no premium add-ons.</p>
-        </div>
-
-        <div class="feature-columns">
-          <article class="feature-col" data-reveal>
-            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span><div><h3>Core features</h3><p>Build, verify and run collections</p></div></div>
-            <ul class="check-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Remote MCP with OAuth/SSO or personal tokens</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Repeatable recipes: CSS selectors, attributes, regex, transforms</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>JSON API and sitemap extractors</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Versioned workflows with filter, dedupe, sort, set, conditions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Sandboxed Python steps and optional AI enrichment</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Sample refresh and step-by-step workflow previews</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Scheduled &amp; manual jobs with retry/cancel</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Persisted results with CSV and JSON export</span></li>
-            </ul>
-          </article>
-
-          <article class="feature-col" data-reveal>
-            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><div><h3>Operations</h3><p>Anonymous, observable and simple to host</p></div></div>
-            <ul class="check-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Tor default over SOCKS5, fail closed with no silent fallback</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Per-source/job Tor stream isolation &amp; careful rotation</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Vetted proxy pool with provider, tags, country and ASN</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Health scoring, success rates and persistent cool-downs</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Per-source proxy selectors and sticky/rotate job sessions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Challenge/block-rate metrics per run</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>One all-in-one image or a composable Compose stack</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Multi-arch <code>linux/amd64</code> and <code>linux/arm64</code> images</span></li>
-            </ul>
-          </article>
-
-          <article class="feature-col" data-reveal>
-            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><div><h3>Team &amp; delivery</h3><p>Safe sharing and signed results</p></div></div>
-            <ul class="check-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>OIDC SSO with admin/operator group mapping</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Viewer, operator and admin roles + per-user permissions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>First-run setup wizard and team invitation links</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Ownership handover and automatic offboarding transfer</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Audit log for sensitive actions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Encrypted channel URLs and credentials at rest</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>HMAC-signed webhooks with timestamps and idempotency keys</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Slack, Discord and generic webhook delivery with retries</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section free-section" id="free">
-      <div class="container">
-        <div class="free-panel" data-reveal>
-          <div class="free-glow" aria-hidden="true"></div>
-          <div class="free-copy">
-            <p class="eyebrow eyebrow-dark">Free forever</p>
-            <h2>No Pro. No premium.<br>No paid tier. Ever.</h2>
-            <p>Wraith is MIT-licensed open source. There is no paid edition, no enterprise-only feature gate, and no per-seat or usage pricing. Every feature in Wraith is in the open-source core — run it, audit it, fork it, self-host it forever.</p>
-            <div class="free-cta">
-              <a class="btn btn-primary btn-lg" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg> Star on GitHub</a>
-              <a class="btn btn-outline btn-lg" href="#quickstart">Run it yourself <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            </div>
-          </div>
-          <div class="free-cards">
-            <article class="free-card">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-              <h3>MIT licensed</h3>
-              <p>Use it, modify it, self-host it, ship it. The source is yours to inspect.</p>
-            </article>
-            <article class="free-card">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-              <h3>No feature gates</h3>
-              <p>SSO, proxy controls, delivery, workflows and MCP tools are all included.</p>
-            </article>
-            <article class="free-card">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg></span>
-              <h3>Self-hosted by design</h3>
-              <p>One container, one data volume. Your data and credentials stay on your machine.</p>
-            </article>
-            <article class="free-card">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
-              <h3>Built in the open</h3>
-              <p>Support Wraith by starring the repo, reporting bugs, improving docs or sending a PR.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section demo-section" id="demo">
-      <div class="container">
-        <div class="section-head section-head-center" data-reveal>
-          <p class="eyebrow">See it in action</p>
-          <h2>An agent builds a scraper<br>in minutes.</h2>
-          <p class="section-lede">Real OpenCode session using Wraith over MCP: inspect a page, probe a recipe, create a source, preview a workflow, run a job and export 20 Turtle families from a Scrape This Site iframe demo. No edits or cuts — just sped up.</p>
-        </div>
-
-        <figure class="demo-frame" data-reveal>
-          <div class="shot-bar">
-            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="shot-title">OpenCode × Wraith MCP · Scrape This Site / Turtles</span>
-            <a class="shot-link" href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open GIF</a>
-          </div>
-          <video autoplay loop muted playsinline poster="assets/brand/readme-opencode-terminal.webp" aria-label="OpenCode terminal session using Wraith MCP to scrape turtle families">
-            <source src="assets/brand/readme-opencode-demo.webm" type="video/webm">
-            <img src="assets/brand/readme-opencode-demo.gif" alt="OpenCode terminal session using Wraith MCP to scrape turtle families">
-          </video>
-        </figure>
-
-        <div class="shot-grid">
-          <figure class="shot-card" data-reveal>
-            <div class="shot-window">
-              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Source · recipe &amp; fields</span></div>
-              <img src="assets/brand/readme-turtle-source.webp" alt="Wraith source page showing the Turtle recipe, fields and egress mode" loading="lazy" width="1600" height="1111">
-            </div>
-            <figcaption><strong>Source recipe</strong><span>Selectors, fields and transforms in versioned YAML.</span></figcaption>
-          </figure>
-          <figure class="shot-card" data-reveal>
-            <div class="shot-window">
-              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Job · workflow &amp; timeline</span></div>
-              <img src="assets/brand/readme-turtle-job.webp" alt="Wraith job page showing the Turtle workflow, timeline and runs" loading="lazy" width="1600" height="1111">
-            </div>
-            <figcaption><strong>Job workflow</strong><span>Filter, dedupe, sort and cap — previewed before every run.</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section operate-section" id="operate">
-      <div class="container operate-grid">
-        <div class="operate-copy" data-reveal>
-          <p class="eyebrow">Built for humans</p>
-          <h2>Easy to operate.<br>Easy to inspect.</h2>
-          <p class="section-lede">Your agent does the building through MCP. The web app is there when you want to check state, inspect results, make a manual edit or export data. No mystery queue and no hidden state.</p>
-
-          <div class="operate-list">
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
-              <div><h3>Gain insights</h3><p>See sources, jobs, runs, item counts and step-by-step workflow stats at a glance.</p></div>
-            </div>
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-              <div><h3>Inspect everything</h3><p>Open the versioned recipe, sample rows, workflow timeline and selected results in one place.</p></div>
-            </div>
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span>
-              <div><h3>Deliver with confidence</h3><p>Check channel health, delivery attempts, signatures, retries and error details.</p></div>
-            </div>
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-              <div><h3>Debug your routes</h3><p>See block and challenge rates, Tor renewals and proxy health before scaling a collection.</p></div>
-            </div>
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
-              <div><h3>Share safely</h3><p>Invite teammates with roles, connect SSO and hand over resources when someone leaves.</p></div>
-            </div>
-            <div class="operate-item">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg></span>
-              <div><h3>Dark mode by default</h3><p>Calm on the eyes for late-night debugging. Light mode is here too if you prefer it.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="operate-visual" data-reveal>
-          <div class="orbit orbit-three" aria-hidden="true"></div>
-          <div class="shot-window operate-window">
-            <div class="shot-bar">
-              <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="shot-title">Wraith · Job results</span>
-              <span class="shot-chip">run #2 · success</span>
-            </div>
-            <img src="assets/brand/readme-turtle-results.webp" alt="Wraith results table showing persisted Turtle job results" loading="lazy" width="1600" height="1394">
-          </div>
-          <div class="float-card operate-metric">
-            <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <span><strong>20 selected</strong><small>from 50 extracted · 0 errors</small></span>
-          </div>
-          <div class="float-card operate-route">
-            <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-            <span><strong>route: tor</strong><small>fail closed · isolated</small></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section quickstart-section" id="quickstart">
       <div class="container">
-        <div class="section-head section-head-center" data-reveal>
-          <p class="eyebrow">Quick start</p>
+        <div class="section-head section-head-center">
           <h2>From zero to first scrape<br>in a few minutes.</h2>
-          <p class="section-lede">You need Docker. The container creates its own internal secrets, PostgreSQL database and Tor state under <code>/data</code> the first time it starts. No clone, no <code>.env</code>, no sign-up.</p>
+          <p class="section-lede">You need Docker. On first start the container creates its own internal secrets, PostgreSQL database and Tor state under <code>/data</code>; there is no clone, no <code>.env</code> and no hosted sign-up.</p>
         </div>
 
         <div class="quick-grid">
-          <article class="quick-card" data-reveal>
+          <article class="quick-card">
             <span class="step-num">1</span>
             <h3>Start Wraith</h3>
             <p>One container with the web app, API, MCP server, scheduler, PostgreSQL, Tor and nginx. Or use the quickstart Compose file below.</p>
@@ -482,7 +277,7 @@ wraith setup --client opencode \
             <p class="small-note">Published for <code>linux/amd64</code> and <code>linux/arm64</code>. Using another port? Set <code>WRAITH_PUBLIC_URL</code> to match.</p>
           </article>
 
-          <article class="quick-card" data-reveal>
+          <article class="quick-card">
             <span class="step-num">2</span>
             <h3>Open the setup wizard</h3>
             <p>Visit <a href="http://localhost:8080" target="_blank" rel="noreferrer">http://localhost:8080</a> and complete <code>/setup</code> to create your workspace, first admin and optional team invitations. Prefer headless? Use the documented setup API.</p>
@@ -492,7 +287,7 @@ wraith setup --client opencode \
             </div>
           </article>
 
-          <article class="quick-card" data-reveal>
+          <article class="quick-card">
             <span class="step-num">3</span>
             <h3>Connect your agent</h3>
             <p>Install the zero-dependency companion CLI and let it configure your MCP client with a personal token. <code>wraith status</code> verifies the app, MCP endpoint and token.</p>
@@ -507,13 +302,144 @@ wraith status --client opencode --app-url http://localhost:8080</code>
           </article>
         </div>
 
-        <div class="quick-footer" data-reveal>
-          <a class="btn btn-primary" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> Explore the source</a>
+        <div class="quick-footer">
+          <a class="btn btn-primary" href="docs/mcp/">Connect an agent <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <a class="btn btn-secondary" href="https://github.com/getwraith/wraith/blob/main/compose.quickstart.yaml" target="_blank" rel="noreferrer">Quickstart Compose file</a>
-          <a class="btn btn-secondary" href="docs/mcp/">Connect an agent</a>
+          <a class="btn btn-secondary" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> Explore the source</a>
         </div>
       </div>
     </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2>An agent builds a scraper<br>in minutes.</h2>
+          <p class="section-lede">Real OpenCode session using Wraith over MCP: inspect a page, probe a recipe, create a source, preview a workflow, run a job and export 20 Turtle families from a Scrape This Site iframe demo. No edits or cuts — just sped up.</p>
+        </div>
+
+        <figure class="demo-frame">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-title">OpenCode × Wraith MCP · Scrape This Site / Turtles</span>
+            <a class="shot-link" href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open GIF</a>
+          </div>
+          <video controls preload="metadata" poster="assets/brand/readme-opencode-terminal.webp" width="1000" height="653" aria-label="OpenCode terminal session using Wraith MCP to scrape turtle families">
+            <source src="assets/brand/readme-opencode-demo.webm" type="video/webm">
+            <img src="assets/brand/readme-opencode-demo.gif" alt="OpenCode terminal session using Wraith MCP to scrape turtle families" width="1000" height="653" loading="lazy">
+          </video>
+        </figure>
+        <div class="demo-notes">
+          <p class="demo-caption">Silent screen recording, sped up. <a href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open the recording as a GIF</a>.</p>
+          <details class="demo-transcript">
+            <summary>Text summary of this demo</summary>
+            <p>OpenCode asks Wraith MCP to inspect the Scrape This Site iframe demo, probes a recipe for the 14 turtle families, creates a source, previews a workflow and runs a job. The exported result keeps 20 selected rows.</p>
+          </details>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Source · recipe &amp; fields</span></div>
+              <img src="assets/brand/readme-turtle-source.webp" alt="Wraith source page showing the Turtle recipe, fields and egress mode" loading="lazy" width="1600" height="1111">
+            </div>
+            <figcaption><strong>Source recipe</strong><span>Selectors, fields and transforms in versioned YAML.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Job · workflow &amp; timeline</span></div>
+              <img src="assets/brand/readme-turtle-job.webp" alt="Wraith job page showing the Turtle workflow, timeline and runs" loading="lazy" width="1600" height="1111">
+            </div>
+            <figcaption><strong>Job workflow</strong><span>Filter, dedupe, sort and cap — previewed before every run.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Results · persisted rows</span></div>
+              <img src="assets/brand/readme-turtle-results.webp" alt="Wraith results table showing persisted Turtle job results" loading="lazy" width="1600" height="1394">
+            </div>
+            <figcaption><strong>Persisted results</strong><span>Every selected item is saved, searchable and exportable as CSV or JSON.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2>Everything in the box.<br>Nothing behind a paywall.</h2>
+          <p class="section-lede">Wraith is built for real collection work, not a demo. Every feature below ships in the free, MIT-licensed core — no Pro edition, no premium add-ons.</p>
+        </div>
+
+        <div class="feature-columns">
+          <article class="feature-col">
+            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span><div><h3>Core features</h3><p>Build, verify and run collections</p></div></div>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>37 remote MCP tools with OAuth/SSO or personal tokens</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Repeatable recipes: CSS selectors, attributes, regex and transforms</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>JSON API and sitemap extractors</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Versioned workflows with filter, dedupe, sort, set and conditions</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Sandboxed Python and optional AI steps; sample refresh, previews, scheduled jobs and CSV/JSON export</span></li>
+            </ul>
+          </article>
+
+          <article class="feature-col">
+            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><div><h3>Operations</h3><p>Anonymous, observable and simple to host</p></div></div>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Tor default over SOCKS5, fail closed with no silent fallback</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Per-source/job Tor stream isolation and careful rotation</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Vetted proxy pool with provider, tags, country, ASN, selectors, sticky/rotate sessions, health scoring and cool-downs</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Challenge and block-rate metrics per run</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>One all-in-one image or composable Compose stack, for <code>linux/amd64</code> and <code>linux/arm64</code></span></li>
+            </ul>
+          </article>
+
+          <article class="feature-col">
+            <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><div><h3>Team &amp; delivery</h3><p>Safe sharing and signed results</p></div></div>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>OIDC SSO with admin/operator group mapping</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Viewer, operator and admin roles plus per-user permissions</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>First-run setup wizard, team invitations, ownership handover and automatic offboarding transfer</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Audit log, encrypted channel URLs and credentials at rest</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>HMAC-signed webhooks with timestamps and idempotency keys; Slack, Discord and generic delivery with retries</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="feature-more"><a class="text-link" href="docs/">Explore the full capability list in the docs <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </section>
+
+    <section class="section free-section" id="free">
+      <div class="container">
+        <div class="free-panel">
+          <div class="free-copy">
+            <h2>No Pro. No premium.<br>No paid tier. Ever.</h2>
+            <p>Wraith is MIT-licensed open source. There is no paid edition, no enterprise-only feature gate, and no per-seat or usage pricing. Every feature in Wraith is in the open-source core — run it, audit it, fork it, self-host it forever.</p>
+            <div class="free-cta">
+              <a class="btn btn-primary btn-lg" href="#quickstart">Run it yourself <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn-outline btn-lg" href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg> Star on GitHub</a>
+            </div>
+          </div>
+          <div class="free-cards">
+            <article class="free-card">
+              <div class="free-card-head"><h3>MIT licensed</h3></div>
+              <p>Use it, modify it, self-host it, ship it. The source is yours to inspect.</p>
+            </article>
+            <article class="free-card">
+              <div class="free-card-head"><h3>No feature gates</h3></div>
+              <p>SSO, proxy controls, delivery, workflows and MCP tools are all included.</p>
+            </article>
+            <article class="free-card">
+              <div class="free-card-head"><h3>Self-hosted by design</h3></div>
+              <p>One container, one data volume. Your data and credentials stay on your machine.</p>
+            </article>
+            <article class="free-card">
+              <div class="free-card-head"><h3>Built in the open</h3></div>
+              <p>Support Wraith by starring the repo, reporting bugs, improving docs or sending a PR.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -528,16 +454,16 @@ wraith status --client opencode --app-url http://localhost:8080</code>
       </div>
 
       <div class="footer-col">
-        <h4>Product</h4>
-        <a href="#features">Features</a>
+        <h3>Product</h3>
         <a href="#how-it-works">How it works</a>
-        <a href="#demo">Demo</a>
-        <a href="#free">Free forever</a>
         <a href="#quickstart">Quick start</a>
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#free">Free forever</a>
       </div>
 
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h3>Resources</h3>
         <a href="docs/">Documentation</a>
         <a href="https://github.com/getwraith/wraith/releases" target="_blank" rel="noreferrer">Releases</a>
         <a href="https://github.com/getwraith/wraith/issues" target="_blank" rel="noreferrer">Issues</a>
@@ -545,7 +471,7 @@ wraith status --client opencode --app-url http://localhost:8080</code>
       </div>
 
       <div class="footer-col">
-        <h4>Community</h4>
+        <h3>Community</h3>
         <a href="https://github.com/getwraith/wraith" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://github.com/getwraith/wraith/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a>
         <a href="https://github.com/getwraith/wraith/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noreferrer">Code of Conduct</a>
@@ -558,6 +484,7 @@ wraith status --client opencode --app-url http://localhost:8080</code>
     </div>
   </footer>
 
+  <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
   <script src="assets/js/site.js" defer></script>
 </body>
 </html>

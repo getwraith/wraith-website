@@ -33,8 +33,8 @@ npm run build
 
 - `index.html` — landing page content and structure
 - `assets/css/site.css` — dark-first brand styles + light theme
-- `assets/js/site.js` — theme toggle, mobile nav, code tabs, copy buttons and reveal animations
-- `assets/brand/` — Wraith logo, social card, demo capture, Turtle screenshots and hero art
+- `assets/js/site.js` — theme toggle, mobile nav, accessible code tabs and copy buttons
+- `assets/brand/` — Wraith logo, social share card, demo capture, Turtle screenshots and hero art (WebP runtime + JPEG masters)
 - `assets/fonts/` — Space Grotesk and IBM Plex Mono (licenses included)
 - `docs/content/` — Markdown documentation guides
 - `docs/site/` — Docusaurus configuration, theme, static images and `/llms.txt`
@@ -65,9 +65,10 @@ uses `/` in development so `npm start` works at `http://localhost:3000/docs/`.
 ## Hero visual prompt
 
 `VISUAL_PROMPT.md` contains the Gemini prompts used for the Wraith paper-craft
-hero illustration. The generated assets live at
-`assets/brand/hero-dark.jpeg` and `assets/brand/hero-light.jpeg` and switch with
-the site's dark/light theme.
+hero illustration. Runtime assets are optimized WebP files at
+`assets/brand/hero-dark.webp` and `assets/brand/hero-light.webp`, which switch
+with the site's dark/light theme. The original JPEG exports remain alongside
+them as source masters.
 
 ## Brand and content notes
 
