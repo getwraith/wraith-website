@@ -61,7 +61,7 @@ Every item has canonical core fields plus a free-form map of custom fields:
 | `source` | string | Source name (derived) |
 | `id`, `source_id`, `run_id`, `fetched_at` | storage metadata | Used for grouping, exports and joins |
 
-The API/UI add storage metadata where relevant; delivery payloads include core fields, `fields` and optional AI analysis fields (`summary`, `category`, `tags`, `relevant`). CSV export flattens core columns and exports `fields` as a JSON column; JSON export keeps the same columns as named keys.
+The API/UI add storage metadata where relevant; delivery payloads include core fields and `fields` exactly as collected, with no AI-generated summaries, categories, tags or relevance scores. CSV export flattens core columns and exports `fields` as a JSON column; JSON export keeps the same columns as named keys.
 
 ## Product view
 
@@ -71,7 +71,7 @@ Sources, jobs and channels are **configuration**. Runs, items and deliveries are
 - **Jobs** show a results timeline graph in the header (stacked bars: timeline on the x-axis, selected results per day on the y-axis, split into new and existing results), the workflow editor, sample-aware previews, revisions, run history with retry/cancel and per-run selected results exports, plus attached channels.
 - **Results** groups collected items by **job** (with a separate **Source samples** group for items collected outside a job run), with filters and CSV/JSON export of the current view. Each job links to a detail page with an interactive results table: search, source filter, sortable columns, pagination, expandable row details and filtered CSV/JSON export. The **Runs** tab shows run history with its own export.
 - **Delivery** shows destination health cards (HTTPS status, masked endpoint, last delivery/test, job attachments), add/edit/pause/test/rotate-secret/delete controls, one-time signing secrets, and a filterable delivery log with HTTP status, attempts, bytes, duration, sanitized errors and manual retry. See [Channels & delivery](delivery.md).
-- **Connect** exposes the same entities and operations to external agents over MCP; **Settings** covers tokens, team users, proxies and audit. Tool results pass through the full stored records, including titles, content and field values.
+- **Connect** exposes the same entities and operations to external agents over MCP; **Settings** covers tokens, team users, proxies and audit, and **Settings → Workspaces** covers workspace creation, membership and per-workspace roles. Tool results pass through the full stored records, including titles, content and field values.
 
 ## Designing a new source/job
 

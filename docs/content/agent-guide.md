@@ -222,9 +222,6 @@ steps:
   - id: cap
     type: limit
     max: "{{ inputs.max_items }}"
-  - id: enrich
-    type: ai
-    instruction: "Summarise and score this item."
   - id: cleanup
     type: python
     code: |
@@ -233,7 +230,7 @@ steps:
           return item
 ```
 
-- Steps: `filter`, `set`, `dedupe`, `sort`, `limit`, `condition`, `ai`, `python`.
+- Steps: `filter`, `set`, `dedupe`, `sort`, `limit`, `condition`, `python`. Wraith does not run AI enrichment in workflows; do analysis downstream from delivered or exported data.
 - Jinja sandbox is restricted: no imports, file/network access, dunder access or
   arbitrary methods. Filters include `lower`, `upper`, `trim`, `replace`,
   `default`, `length`, `join`, `split`, `int`, `float`, `string`, `contains`,

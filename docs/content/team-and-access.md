@@ -1,13 +1,27 @@
 # Team, SSO and access
 
-Wraith is a shared, open-source team workspace. There are no tenants, pricing,
-billing or per-source quotas: every signed-in user works on the same sources,
-jobs, runs, items, channels and proxy pool.
+Wraith is an open-source, self-hosted team tool with multiple workspaces per
+instance. Each workspace has its own sources, jobs, runs, items, channels,
+delivery log, audit events, invites and tokens; a user can hold a different
+role in each workspace. There is no pricing, billing or per-source quota. The
+proxy pool and OIDC provider configuration are instance-level.
+
+The **workspace switcher** in the app header changes the active workspace; the
+UI sends `X-Wraith-Workspace: <id|slug>` with every API request. API clients can
+also use the header, `?workspace_id=`, or the path prefix
+`/api/v1/workspaces/<id|slug>/<resource>`. Web routes under `/w/<slug>/...`
+select the workspace cookie and redirect to the page. Source, job and channel
+names are unique per workspace. MCP tools accept an optional `workspace` (id or
+slug) argument and include the active workspace context in `wraith_overview`;
+OAuth consent asks which workspace the token should be limited to. Personal
+tokens are workspace-scoped unless **All my workspaces** is chosen.
 
 ## Roles and per-user permissions
 
-Roles are permission presets; admins can also override permissions per user
-under **Settings → Team users & permissions**.
+Roles are permission presets per workspace; workspace admins can manage members
+and roles under **Settings → Workspaces** without being instance-wide admins.
+Instance admins can additionally override permissions per user under
+**Settings → Team users & permissions**.
 
 | Permission | Viewer | Operator | Admin |
 |---|---:|---:|---:|
@@ -41,12 +55,18 @@ local account stays available as break-glass access even when SSO is enabled.
 Legacy deployments can still set `ADMIN_USERNAME` / `ADMIN_PASSWORD` (or
 `ADMIN_PASSWORD_HASH`) to bootstrap an admin automatically.
 
-Manage additional local users, roles, permissions, invitations and enabled
-state under **Settings → Team users & permissions**. Team invitations create
-one-time `/invite/<token>` links with a role; an invited email also receives
-that role on first SSO sign-in. Admins can transfer a user's owned sources,
-jobs and channels to themselves, or delete a user with automatic handover to
-the acting admin.
+Manage workspaces, members and workspace-scoped roles under
+**Settings → Workspaces**; create and archive workspaces there (archived
+workspaces are hidden until restored; permanent deletion needs an instance
+admin). Instance admins manage local users, invitations and enabled state under
+**Settings → Team users & permissions**. Invitations create one-time
+`/invite/<token>` links scoped to the workspace and role; an invited email also
+receives that workspace membership on first SSO sign-in. Admins can transfer a
+user's owned sources, jobs and channels to any active target user, or
+deprovision a user: disabling them, removing workspace memberships and handing
+owned resources to each workspace owner. Historical runs and results remain
+intact across handover. The **Offboarding & orphaned resources** panel lists
+resources still owned by disabled users and their counts.
 
 ## Single sign-on (OIDC)
 
@@ -67,6 +87,9 @@ OIDC_ADMIN_GROUPS=wraith-admins
 OIDC_ALLOWED_EMAIL_DOMAINS=example.com
 OIDC_AUTO_PROVISION=1
 OIDC_GROUPS_CLAIM=groups
+# Optional IdP lifecycle claim: if present and false/inactive/disabled/suspended,
+# the user is disabled and owned resources are handed to workspace owners.
+OIDC_ACTIVE_CLAIM=
 ```
 
 Register this redirect URI at the provider:

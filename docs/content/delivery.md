@@ -14,6 +14,12 @@ under **Delivery** in the web app or through the agent tools
 | **Slack** | A Slack channel via an incoming webhook | Slack blocks; first 10 items per digest |
 | **Discord** | A Discord channel via an incoming webhook | Discord embeds; first 10 items per digest |
 
+Wraith delivers only to HTTP(S) endpoints (generic signed webhooks, Slack
+incoming webhooks and Discord webhooks). There is no email/SMTP channel: use a
+webhook to your own relay or automation if you need mail, chat, enrichment or
+formatting. Wraith only collects and delivers the fields shown below; any AI
+analysis is your downstream system's job.
+
 Every channel has a delivery mode:
 
 - **Digest** (default) — sends one batched message per run. Fast, easy to read
@@ -34,9 +40,23 @@ no request is made. Re-enable the channel and retry the delivery when ready.
   encrypted with the instance secret. The UI and MCP list responses only expose
   a masked URL (`https://host/…tail`) and `has_signing_secret`; the raw URL is
   never returned.
-- **Per-channel signing secret.** Generic webhook channels receive a
-  `whsec_…` secret shown once at creation. Rotate it from the UI or with
-  `rotate_channel_secret`; the old secret stops validating immediately.
+- **Per-channel signing secret with overlap rotation.** Generic webhook
+  channels receive a `whsec_…` secret shown once at creation. Rotating with
+  `rotate_channel_secret` (or the UI) accepts `overlap_hours` (default 24) so
+  the previous key keeps verifying while receivers roll over; the sender also
+  includes `X-Wraith-Signature-Previous` during the overlap. Rotating again
+  inside an active overlap requires `force=true`. Optional `expires_days`
+  sets a signing-secret expiry; Wraith emits a workspace audit reminder when
+  it is within seven days of expiring, and the UI flags expired/expiring keys.
+- **Custom headers and body templates.** Generic webhooks can add up to 20
+  custom headers (encrypted at rest, listed by name only, reserved signing
+  headers rejected) and an optional sandboxed Jinja body template. Templates
+  receive the event payload (`event`, `items`, `job`, `payload`, …).
+- **Digest schedules, batching and rate limits.** Channels accept an optional
+  UTC digest window (`digest_window_start`/`digest_window_end` in minutes),
+  `batch_window_minutes` to coalesce digest items across runs into one message,
+  and `rate_limit_per_minute`; deferred attempts are retried without consuming
+  the channel's budget.
 - **Test before wiring.** `Test` sends a signed `job.test` payload and records
   the latest test result and error on the channel without touching job runs.
 
@@ -58,11 +78,7 @@ Generic webhook job payloads look like:
       "published": null,
       "content": "First 700 characters of content",
       "source": "Source name",
-      "fields": {"custom_field": "value"},
-      "summary": "",
-      "category": "",
-      "tags": [],
-      "relevant": null
+      "fields": {"custom_field": "value"}
     }
   ]
 }
@@ -78,6 +94,7 @@ Request headers:
 | `X-Wraith-Event` | `job.items`, `job.test`, etc. |
 | `X-Wraith-Timestamp` | Unix seconds used in the signature |
 | `X-Wraith-Signature` | `t=<timestamp>,v1=<hex hmac-sha256>` |
+| `X-Wraith-Signature-Previous` | Same format with the previous key while a rotation overlap window is active |
 
 The signature is computed over `timestamp + "." + raw_request_body` with the
 channel's signing secret (the raw bytes, before JSON parsing). Verify it before
@@ -112,7 +129,12 @@ def verify(secret: str, headers: dict, body: bytes, tolerance: int = 300) -> boo
 - **Health at a glance.** Each channel shows its last delivery/test status,
   last success/failure time and last error. The delivery log shows channel and
   job names, attempts, bytes transferred, duration and per-row **Retry** for
-  failed or skipped job deliveries.
+  failed or skipped job deliveries. Search, filter by status and date range,
+  and export the filtered delivery log as CSV or JSON
+  (`GET /api/v1/deliveries/export`).
+- **No enrichment.** Payloads contain collected titles, URLs, content, source
+  names and custom fields only. Wraith does not add AI summaries, categories,
+  tags or relevance scores; do that after you receive or export the data.
 - **Payload caps.** Content is capped at 700 characters per item and Slack/
   Discord digests show the first 10 items plus a “more in Wraith” summary. Use
   a generic webhook for full item payloads including all custom fields.

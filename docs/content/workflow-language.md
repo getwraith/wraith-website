@@ -27,13 +27,13 @@ steps:
     type: condition
     when: "{{ 'update' in (item.title | lower) }}"
     then:
-      - id: enrich
-        type: ai
-        instruction: "Summarise and score this item."
+      - id: keep_long_updates
+        type: filter
+        when: "{{ item.content | length >= 120 }}"
     else:
       - id: drop_short
         type: filter
-        when: "{{ item.content | length >= 120 }}"
+        when: "{{ item.content | length >= 40 }}"
 
   - id: newest
     type: sort
@@ -85,8 +85,9 @@ Filters (initial): `lower`, `upper`, `trim`, `replace`, `default`, `length`, `jo
 | `sort` | `by`, `order` | Stable sort by core field or `fields.*`. Numeric values and numeric strings sort numerically; missing values and other strings sort lexicographically. |
 | `limit` | `max` | Keep first N. |
 | `condition` | `when`, `then`, `else` | Run nested steps; branches merge after. |
-| `ai` | `instruction`, `model`, `keep_unrelated` | Optional LLM enrichment; no key → warning, items pass through. |
 | `python` | `code` | Sandboxed `transform(item, ctx)`; return item or `None`. |
+
+Wraith only collects and shapes data; it does not call an LLM or enrich items inside workflows. Do analysis and classification downstream after receiving results through a channel or export. `type: ai` is rejected as an unknown step type.
 
 ## Preview contract
 
