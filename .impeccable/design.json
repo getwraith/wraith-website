@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T13:05:00Z",
+  "title": "Design System: Wraith Website",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-night": {
+        "role": "primary",
+        "displayName": "Obsidian Night",
+        "canonical": "#070d10",
+        "tonalRamp": [
+          "#04080a",
+          "#070d10",
+          "#0b1519",
+          "#101f24",
+          "#162a30",
+          "#1d373e",
+          "#26474f",
+          "#345d66"
+        ]
+      },
+      "carbon-sheet": {
+        "role": "primary",
+        "displayName": "Carbon Sheet",
+        "canonical": "#102327",
+        "tonalRamp": [
+          "#050c0e",
+          "#081417",
+          "#0c1c20",
+          "#102327",
+          "#153036",
+          "#1b3e45",
+          "#234e57",
+          "#2f626c"
+        ]
+      },
+      "deep-teal-pool": {
+        "role": "primary",
+        "displayName": "Deep Teal Pool",
+        "canonical": "#087e83",
+        "tonalRamp": [
+          "#041a1c",
+          "#052a2d",
+          "#064247",
+          "#075d63",
+          "#087e83",
+          "#0fa3a6",
+          "#37c2c0",
+          "#86e1dc"
+        ]
+      },
+      "spectral-teal": {
+        "role": "primary",
+        "displayName": "Spectral Teal",
+        "canonical": "#3ed9c6",
+        "tonalRamp": [
+          "#04201d",
+          "#073f38",
+          "#0a6156",
+          "#0f8b7b",
+          "#18b39e",
+          "#3ed9c6",
+          "#7be8da",
+          "#bdf5ee"
+        ]
+      },
+      "signal-amber": {
+        "role": "secondary",
+        "displayName": "Signal Amber",
+        "canonical": "#e7b35a",
+        "tonalRamp": [
+          "#2a1d07",
+          "#4e3610",
+          "#745217",
+          "#9b711f",
+          "#c29136",
+          "#e7b35a",
+          "#f2cd86",
+          "#fae7bd"
+        ]
+      },
+      "bone-paper": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "canonical": "#f2f5f2",
+        "tonalRamp": [
+          "#3a4240",
+          "#5c6664",
+          "#858f8c",
+          "#b4bfbc",
+          "#d5dedb",
+          "#f2f5f2",
+          "#f7faf8",
+          "#ffffff"
+        ]
+      },
+      "mist-ink": {
+        "role": "neutral",
+        "displayName": "Mist Ink",
+        "canonical": "#a6bdba",
+        "tonalRamp": [
+          "#263230",
+          "#3c4c4a",
+          "#576b68",
+          "#738d89",
+          "#a6bdba",
+          "#c6d6d4",
+          "#dfe9e7",
+          "#f4f8f7"
+        ]
+      },
+      "daylight-paper": {
+        "role": "neutral",
+        "displayName": "Daylight Paper",
+        "canonical": "#edf3ef",
+        "tonalRamp": [
+          "#394a44",
+          "#566b63",
+          "#7f958c",
+          "#adc0b7",
+          "#cfdcd5",
+          "#edf3ef",
+          "#f4f8f5",
+          "#ffffff"
+        ]
+      },
+      "daylight-ink": {
+        "role": "neutral",
+        "displayName": "Daylight Ink",
+        "canonical": "#081215",
+        "tonalRamp": [
+          "#04090a",
+          "#081215",
+          "#0f2025",
+          "#183238",
+          "#22474e",
+          "#2e5e66",
+          "#3e7b84",
+          "#5aa0a8"
+        ]
+      },
+      "daylight-teal": {
+        "role": "primary",
+        "displayName": "Daylight Teal",
+        "canonical": "#06656a",
+        "tonalRamp": [
+          "#031e20",
+          "#042f32",
+          "#054045",
+          "#065257",
+          "#06656a",
+          "#0a8f95",
+          "#3bb5b8",
+          "#9be0df"
+        ]
+      },
+      "daylight-amber": {
+        "role": "secondary",
+        "displayName": "Daylight Amber",
+        "canonical": "#8a5a0f",
+        "tonalRamp": [
+          "#2a1b03",
+          "#4b3008",
+          "#64400b",
+          "#764d0d",
+          "#8a5a0f",
+          "#b17a1e",
+          "#d8a648",
+          "#f2d49a"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero Thesis",
+        "purpose": "Only the first-viewport headline, two lines on the diorama."
+      },
+      "display": {
+        "displayName": "Section Display",
+        "purpose": "Section headings; alternating solid, amber-highlighted and outlined words."
+      },
+      "title": {
+        "displayName": "Sheet Title",
+        "purpose": "Paper sheet headings, quickstart notes and screenshot captions."
+      },
+      "body": {
+        "displayName": "Body Copy",
+        "purpose": "Ledes, paragraphs, lists and captions; 58-62ch measure."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Ticket steps, slip labels, trust tags and data labels; never decorative outside code/data."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-dark",
+        "value": "0 18px 34px rgba(0, 0, 0, 0.36), 0 2px 0 rgba(0, 0, 0, 0.22)",
+        "purpose": "Dark-theme why sheets and quickstart notes."
+      },
+      {
+        "name": "sheet-light",
+        "value": "0 18px 34px rgba(10, 17, 20, 0.12), 0 2px 0 rgba(10, 17, 20, 0.06)",
+        "purpose": "Light-theme why sheets and quickstart notes."
+      },
+      {
+        "name": "slip",
+        "value": "0 24px 48px rgba(0, 0, 0, 0.5)",
+        "purpose": "Hero taped terminal slip."
+      },
+      {
+        "name": "workbench",
+        "value": "0 30px 64px rgba(0, 0, 0, 0.52)",
+        "purpose": "Code window stage."
+      },
+      {
+        "name": "theatre",
+        "value": "0 32px 64px rgba(0, 0, 0, 0.48)",
+        "purpose": "Demo video paper frame."
+      },
+      {
+        "name": "print",
+        "value": "0 22px 42px rgba(0, 0, 0, 0.4)",
+        "purpose": "Fanned screenshot polaroids; hover 0 30px 56px rgba(0, 0, 0, 0.5)."
+      },
+      {
+        "name": "field-guide",
+        "value": "0 28px 60px rgba(0, 0, 0, 0.34)",
+        "purpose": "Open field-guide feature sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rise-in",
+        "value": "cubic-bezier(0.16, 0.8, 0.24, 1) 0.95s",
+        "purpose": "Hero copy, slip entrance and scroll reveals."
+      },
+      {
+        "name": "hover-tilt",
+        "value": "0.15s ease",
+        "purpose": "Button, nav link and chip rotation/lift."
+      },
+      {
+        "name": "scribble-draw",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s 0.3s",
+        "purpose": "Pull-quote underline stroke reveal."
+      },
+      {
+        "name": "seal-spin",
+        "value": "28s linear infinite",
+        "purpose": "Free-forever stamp rotation; disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "xl",
+        "value": "1040px"
+      },
+      {
+        "name": "2xl",
+        "value": "1100px"
+      },
+      {
+        "name": "3xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cut-paper primary action; spectral teal on dark surfaces with neutral elevation shadow.",
+      "html": "<button class=\"ds-btn-primary\">Get started free</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.65rem 1rem; border: 1px solid transparent; border-radius: 12px 16px 13px 17px / 15px 12px 16px 13px; background: #3ed9c6; color: #042422; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; line-height: 1.2; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; } .ds-btn-primary:hover { background: #20bfae; transform: translateY(-1px) rotate(-1deg); } .ds-btn-primary:active { transform: translateY(1px) rotate(-0.5deg); } .ds-btn-primary:focus-visible { outline: 2px solid #3ed9c6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Carbon sheet action with hairline border for surface-level actions.",
+      "html": "<button class=\"ds-btn-secondary\">View on GitHub</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.65rem 1rem; border: 1px solid rgba(159, 182, 180, 0.36); border-radius: 12px 16px 13px 17px / 15px 12px 16px 13px; background: #102327; color: #f2f5f2; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; line-height: 1.2; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-btn-secondary:hover { border-color: #3ed9c6; color: #3ed9c6; background: #143236; transform: translateY(-1px) rotate(1deg); } .ds-btn-secondary:active { transform: translateY(1px) rotate(-0.5deg); } .ds-btn-secondary:focus-visible { outline: 2px solid #3ed9c6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Amber Poster Button",
+      "kind": "button",
+      "refersTo": "button-amber",
+      "description": "Amber primary action used only inside the drenched free-forever poster.",
+      "html": "<button class=\"ds-btn-amber\">Run it yourself</button>",
+      "css": ".ds-btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.85rem 1.25rem; border: 1px solid transparent; border-radius: 12px 16px 13px 17px / 15px 12px 16px 13px; background: #e7b35a; color: #211604; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; line-height: 1.2; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; } .ds-btn-amber:hover { background: #f5c97b; transform: translateY(-1px) rotate(-1deg); } .ds-btn-amber:active { transform: translateY(1px) rotate(-0.5deg); } .ds-btn-amber:focus-visible { outline: 2px solid #3ed9c6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Paper Sheet",
+      "kind": "card",
+      "refersTo": "paper-sheet",
+      "description": "Overlapping deckled sheet with tape strip, used for why pillars and quickstart notes.",
+      "html": "<article class=\"ds-sheet\"><span class=\"ds-tape\" aria-hidden=\"true\"></span><h3>Sites are stubborn</h3><p>Class names change, content renders client-side, pagination and rate limits get in the way.</p></article>",
+      "css": ".ds-sheet { position: relative; padding: 1.6rem 1.5rem 1.5rem; background: #102327; color: #f2f5f2; border: 1px solid rgba(159, 182, 180, 0.2); border-radius: 8px 18px 10px 22px / 20px 10px 22px 12px; box-shadow: 0 18px 34px rgba(0, 0, 0, 0.36), 0 2px 0 rgba(0, 0, 0, 0.22); } .ds-sheet h3 { margin: 0.75rem 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.42rem; font-weight: 700; letter-spacing: -0.025em; } .ds-sheet p { margin: 0.5rem 0 0; color: #a6bdba; font-size: 0.92rem; line-height: 1.66; } .ds-tape { position: absolute; top: -11px; left: 22px; width: 86px; height: 22px; transform: rotate(-5deg); background: repeating-linear-gradient(90deg, rgba(231, 179, 90, 0.86) 0 6px, rgba(231, 179, 90, 0.7) 6px 12px); border-left: 1px dashed rgba(255, 255, 255, 0.5); border-right: 1px dashed rgba(255, 255, 255, 0.5); box-shadow: 0 3px 7px rgba(0, 0, 0, 0.24); }"
+    },
+    {
+      "name": "Navigation Ribbon",
+      "kind": "nav",
+      "refersTo": "nav-ribbon",
+      "description": "Floating translucent pill with brand lockup, links and blob icon buttons.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">WRAITH</a><nav class=\"ds-nav-links\"><a href=\"#how-it-works\">How it works</a><a href=\"#quickstart\">Quick start</a></nav><button class=\"ds-nav-icon\" aria-label=\"Switch to light theme\">&#9728;</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1rem; min-height: 58px; padding: 0.35rem 0.45rem 0.35rem 0.9rem; border: 1px solid rgba(159, 182, 180, 0.2); border-radius: 999px; background: rgba(8, 16, 19, 0.84); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24); } .ds-nav-brand { color: #f2f5f2; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.2em; text-decoration: none; } .ds-nav-links { display: flex; gap: 0.1rem; margin-left: auto; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.72rem; color: #d6e3df; font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; font-weight: 500; text-decoration: none; border-radius: 8px 12px 9px 13px; transition: background 0.15s ease, transform 0.15s ease; } .ds-nav-links a:hover { background: rgba(62, 217, 198, 0.12); color: #f2f5f2; transform: rotate(-1.5deg); } .ds-nav-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(159, 182, 180, 0.2); border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: #102327; color: #d6e3df; cursor: pointer; } .ds-nav-icon:hover { border-color: #3ed9c6; transform: rotate(8deg); } .ds-nav-icon:focus-visible, .ds-nav-brand:focus-visible, .ds-nav-links a:focus-visible { outline: 2px solid #3ed9c6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Code Window",
+      "kind": "custom",
+      "refersTo": "code-window",
+      "description": "Dark workbench window with index tabs, mono code and a copy button.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-bar\"><span class=\"ds-code-tab ds-code-tab-active\">Agent prompt</span><span class=\"ds-code-tab\">recipe.yaml</span><button class=\"ds-code-copy\">Copy</button></div><pre class=\"ds-code-pre\"><code>Use Wraith MCP to build and verify a scraper.</code></pre></div>",
+      "css": ".ds-code { max-width: 640px; overflow: hidden; background: #050e12; color: #d5e0dc; border: 1px solid rgba(159, 182, 180, 0.26); border-radius: 14px 24px 16px 26px / 24px 14px 26px 16px; box-shadow: 0 30px 64px rgba(0, 0, 0, 0.52); } .ds-code-bar { display: flex; align-items: center; gap: 0.2rem; padding: 0.5rem 0.7rem 0.35rem; background: #0a181d; border-bottom: 1px solid rgba(159, 182, 180, 0.16); } .ds-code-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.78rem; color: #a9c0bd; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; border-radius: 8px 11px 30px 9px; } .ds-code-tab-active { background: #3ed9c6; color: #042422; font-weight: 500; } .ds-code-copy { margin-left: auto; min-height: 36px; padding: 0.4rem 0.65rem; border: 1px solid rgba(159, 182, 180, 0.32); border-radius: 7px 10px 8px 11px; background: rgba(255, 255, 255, 0.07); color: #d5e0dc; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; cursor: pointer; } .ds-code-copy:hover { color: #3ed9c6; border-color: #3ed9c6; } .ds-code-pre { margin: 0; padding: 1.5rem 1.6rem; overflow-x: auto; font-family: 'IBM Plex Mono', monospace; font-size: 0.84rem; line-height: 1.68; color: #d5e0dc; }"
+    },
+    {
+      "name": "Command Box",
+      "kind": "input",
+      "refersTo": "paper-sheet",
+      "description": "Copyable terminal command box with mono code, copy button and accessible feedback.",
+      "html": "<div class=\"ds-command\"><code>docker run -d --name wraith -p 8080:8080 -v wraith-data:/data ghcr.io/getwraith/wraith:latest</code><button class=\"ds-command-copy\">Copy</button></div>",
+      "css": ".ds-command { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.8rem 0.7rem 0.8rem 0.95rem; background: #050e12; color: #d5e0dc; border: 1px solid rgba(159, 182, 180, 0.24); border-radius: 9px 14px 10px 15px / 13px 9px 15px 10px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); } .ds-command code { flex: 1; min-width: 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; } .ds-command-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0.45rem 0.65rem; border: 1px solid rgba(159, 182, 180, 0.32); border-radius: 7px 10px 8px 11px; background: rgba(255, 255, 255, 0.07); color: #d5e0dc; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; cursor: pointer; } .ds-command-copy:hover { color: #3ed9c6; border-color: #3ed9c6; } .ds-command-copy:focus-visible { outline: 2px solid #3ed9c6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Rotating Seal",
+      "kind": "custom",
+      "refersTo": "paper-sheet",
+      "description": "Circular amber stamp on the free poster reading MIT LICENSED · FREE FOREVER · NO PAID TIER.",
+      "html": "<div class=\"ds-seal\" role=\"img\" aria-label=\"MIT licensed, free forever, no paid tier\"><svg viewBox=\"0 0 160 160\"><defs><path id=\"ds-seal-path\" d=\"M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0\"/></defs><text><textPath href=\"#ds-seal-path\">MIT LICENSED &#183; FREE FOREVER &#183; NO PAID TIER &#183; </textPath></text><circle cx=\"80\" cy=\"80\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"2 5\"/><path d=\"M80 58v44M58 80h44M64 64l32 32M96 64 64 96\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></div>",
+      "css": ".ds-seal { width: 160px; aspect-ratio: 1; color: #e7b35a; } .ds-seal svg { width: 100%; height: 100%; overflow: visible; animation: ds-seal-spin 28s linear infinite; } .ds-seal text { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 2.2px; fill: currentColor; } @keyframes ds-seal-spin { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .ds-seal svg { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wraith's Cut-Paper Night Workshop",
+    "overview": "The landing page is a layered paper theatre built from the existing Wraith diorama: obsidian and carbon night, a deep-teal stream, spectral-teal cut edges, warm signal-amber lanterns and bone paper scraps. The Wraith sits at the loom turning tangled ribbons into tidy cards; the page borrows that material grammar everywhere — taped paper slips, overlapping deckled sheets, dashed thread paths, a rotating stamped seal and a jagged mountain-ridge footer — instead of using the centered hero, pill badge row and equal-card grid common to developer-tool sites.\n\nContent is set as physical paper rather than rounded panels: overlapping sheets in the why triptych, a dark workbench code stage with index tabs, a terminal slab beside taped notes for quickstart, fanned polaroid prints for real screenshots, one open field-guide sheet for features and a drenched deep-teal lantern poster for the free-forever close. Every fact, command, screenshot, demo and link from the original site is preserved.",
+    "keyCharacteristics": [
+      "Night-workshop palette with one drenched deep-teal poster moment and amber lantern accents.",
+      "Bricolage Grotesque display with ink-trap character, Space Grotesk body and IBM Plex Mono reserved for commands, code and data.",
+      "Organic cut-paper shapes: soft uneven radii, washi-tape strips, wavy torn-paper section edges, blob portraits, dashed stream paths.",
+      "Layered depth with neutral offset shadows and slight rotations, never glossy glass or colored neon halos.",
+      "One authored entrance (hero copy and command slip rise in), scroll reveals using independent `translate`, a stroke-drawn pull-quote underline and a slowly rotating seal; all disabled for `prefers-reduced-motion`."
+    ],
+    "rules": [
+      {
+        "name": "The Lantern Rule",
+        "body": "Color is either paper, night, stream or lamp. Teal marks action and cut edges; amber marks warmth, attention and the free-forever seal. Never scatter a third hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Drenched Poster Rule",
+        "body": "The free-forever section stays a full-bleed deep-teal gradient with a lantern glow in both themes; it is the one place where color owns the whole surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Sheet Rule",
+        "body": "Every major content group sits on one physical sheet or directly on the night ground with a mark, never inside nested rounded cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the existing logo, hero-dark/hero-light diorama, real demo recording, real Turtle screenshots and all product facts and commands intact.",
+      "Do use Bricolage Grotesque 800 for display, Space Grotesk for body and IBM Plex Mono only for code, commands and data labels.",
+      "Do use neutral offset shadows (`0 18px 34px rgba(0, 0, 0, 0.36)`) and slight rotations for paper depth.",
+      "Do keep body/background contrast ≥ 4.5:1 in both themes and large text ≥ 3:1.",
+      "Do respect `prefers-reduced-motion` for reveals, the hero entrance, the scribble draw and the rotating seal.",
+      "Do preserve 44px minimum targets, visible focus rings, skip link, semantic heading order and keyboard behavior for tabs and mobile nav."
+    ],
+    "donts": [
+      "Don't reintroduce equal-size card grids, centered headline + badge rows or nested rounded panels.",
+      "Don't add eyebrow/kicker labels above headings or numbered section markers outside true step order.",
+      "Don't use colored glow halos, gradient text, decorative glass blur, hard offset shadows or emoji as icons.",
+      "Don't advertise a paid tier, Pro edition, premium feature gate or invented customers/benchmarks.",
+      "Don't replace IBM Plex Mono with a display monospace or Space Grotesk with a different body family."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a55cf6bb3814ba5f73086c6e42c051e0f6aae06777db12022013b67fbd7c7bf3"
+  }
+}

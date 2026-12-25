@@ -32,10 +32,11 @@ npm run build
 ## Structure
 
 - `index.html` — landing page content and structure
-- `assets/css/site.css` — dark-first brand styles + light theme
-- `assets/js/site.js` — theme toggle, mobile nav, accessible code tabs and copy buttons
+- `assets/css/site.css` — cut-paper night-workshop design system, dark-first brand styles + light theme
+- `assets/js/site.js` — theme toggle, mobile nav, accessible code tabs, copy buttons and scroll reveals
 - `assets/brand/` — Wraith logo, social share card, demo capture, Turtle screenshots and hero art (WebP runtime + JPEG masters)
-- `assets/fonts/` — Space Grotesk and IBM Plex Mono (licenses included)
+- `assets/fonts/` — Bricolage Grotesque (display), Space Grotesk (body) and IBM Plex Mono (code/labels), with licenses included
+- `assets/brand/wraith-loom-*.webp`, `assets/brand/boat-lantern-*.webp` — theme-paired crops of the diorama used as spot art
 - `docs/content/` — Markdown documentation guides
 - `docs/site/` — Docusaurus configuration, theme, static images and `/llms.txt`
 - `.github/workflows/pages.yml` — builds the docs and deploys the combined site
