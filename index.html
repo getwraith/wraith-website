@@ -179,6 +179,7 @@
               <button class="code-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-prompt" id="tab-btn-prompt" data-tab="prompt">Agent prompt</button>
               <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-recipe" id="tab-btn-recipe" data-tab="recipe" tabindex="-1">recipe.yaml</button>
               <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-workflow" id="tab-btn-workflow" data-tab="workflow" tabindex="-1">workflow.yaml</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-opencode" id="tab-btn-opencode" data-tab="opencode" tabindex="-1">opencode.jsonc</button>
               <button class="code-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-docker" id="tab-btn-docker" data-tab="docker" tabindex="-1">Start Wraith</button>
             </div>
             <button class="copy-btn code-copy" type="button" data-copy aria-label="Copy code">
@@ -188,35 +189,51 @@
           <div class="code-panels">
             <div class="code-panel is-active" id="tab-prompt" role="tabpanel" aria-labelledby="tab-btn-prompt" data-panel="prompt" tabindex="0">
               <pre><code><span class="c-muted"># In your MCP client — OpenCode, Claude Code, Codex, Cursor and more</span>
-Use Wraith MCP to build and verify a scraper for
-https://www.scrapethissite.com/pages/simple/.
+Use Wraith MCP to collect the turtle families from
+https://www.scrapethissite.com/pages/frames/?frame=i.
 
-1. Inspect the page over Tor and confirm the egress mode.
-2. Propose a recipe for every country: name, capital, population, area.
-3. Validate and probe the recipe against a sample.
-4. Create the source, refresh a sample, and preview a workflow that
-   drops empty titles, dedupes by URL and keeps the top 20.
-5. Create the job, run it once, and export the results as CSV.
+Use direct egress for this public Scrape This Site demo.
+
+1. Inspect the iframe page and confirm the card selector.
+2. Create a source with a recipe for family, common name, image and URL.
+3. Refresh the sample, then create the "Turtles All the Way Down" job with a
+   workflow that drops empty rows, dedupes by URL/title, sorts by title and
+   caps output at 20.
+4. Run the job, wait for it to finish and show the 14 families as a table.
 
 Do not create delivery channels or delete anything unless I ask.</code></pre>
             </div>
             <div class="code-panel" id="tab-recipe" role="tabpanel" aria-labelledby="tab-btn-recipe" data-panel="recipe" tabindex="0" hidden>
               <pre><code><span class="c-key">steps</span>:
-  - <span class="c-key">goto</span>: .
+  - <span class="c-key">goto</span>: <span class="c-str">"?frame=i"</span>
   - <span class="c-key">wait_for</span>: body
 
 <span class="c-key">extract</span>:
-  <span class="c-key">item</span>: div.col-md-4.country
+  <span class="c-key">item</span>: div.turtle-family-card
   <span class="c-key">fields</span>:
-    <span class="c-key">title</span>: h3.country-name
-    <span class="c-key">capital</span>: span.country-capital
-    <span class="c-key">population</span>:
-      <span class="c-key">from</span>: [span.country-population]
-      <span class="c-key">transforms</span>: [number]
-    <span class="c-key">area_km2</span>:
-      <span class="c-key">from</span>: [span.country-area]
-      <span class="c-key">transforms</span>: [number]
-  <span class="c-key">max_items</span>: 50</code></pre>
+    <span class="c-key">title</span>:
+      <span class="c-key">from</span>: [h3.family-name]
+      <span class="c-key">transforms</span>: [collapse_whitespace]
+    <span class="c-key">url</span>:
+      <span class="c-key">from</span>: [a.btn]
+      <span class="c-key">attribute</span>: href
+      <span class="c-key">transforms</span>: [absolute_url]
+    <span class="c-key">content</span>:
+      <span class="c-key">from</span>: [h3.family-name]
+      <span class="c-key">transforms</span>: [collapse_whitespace]
+    <span class="c-key">image</span>:
+      <span class="c-key">from</span>: [img.turtle-image]
+      <span class="c-key">attribute</span>: src
+      <span class="c-key">transforms</span>: [absolute_url]
+  <span class="c-key">follow</span>: <span class="c-str">true</span>
+  <span class="c-key">article_fields</span>:
+    <span class="c-key">content</span>:
+      <span class="c-key">from</span>: [p.lead]
+      <span class="c-key">transforms</span>: [strip_html, collapse_whitespace]
+    <span class="c-key">common_name</span>:
+      <span class="c-key">from</span>: [strong.common-name]
+      <span class="c-key">transforms</span>: [collapse_whitespace]
+  <span class="c-key">max_items</span>: 20</code></pre>
             </div>
             <div class="code-panel" id="tab-workflow" role="tabpanel" aria-labelledby="tab-btn-workflow" data-panel="workflow" tabindex="0" hidden>
               <pre><code><span class="c-key">version</span>: 1
@@ -224,22 +241,44 @@ Do not create delivery channels or delete anything unless I ask.</code></pre>
   <span class="c-key">max_items</span>: 20
 
 <span class="c-key">steps</span>:
-  - <span class="c-key">id</span>: keep_named
+  - <span class="c-key">id</span>: keep
     <span class="c-key">type</span>: filter
-    <span class="c-key">when</span>: <span class="c-str">"{{ item.title | length > 0 }}"</span>
+    <span class="c-key">when</span>: <span class="c-str">"{{ item.title | length > 0 and item.content | length > 0 }}"</span>
 
-  - <span class="c-key">id</span>: dedupe_by_title
+  - <span class="c-key">id</span>: shape
+    <span class="c-key">type</span>: set
+    <span class="c-key">fields</span>:
+      <span class="c-key">family</span>: <span class="c-str">"{{ item.title | trim }}"</span>
+      <span class="c-key">common_name</span>: <span class="c-str">"{{ item.fields.common_name | default('') | trim }}"</span>
+      <span class="c-key">image</span>: <span class="c-str">"{{ item.fields.image | default('') | trim }}"</span>
+
+  - <span class="c-key">id</span>: dedupe
     <span class="c-key">type</span>: dedupe
-    <span class="c-key">by</span>: [title]
+    <span class="c-key">by</span>: [url, title]
 
-  - <span class="c-key">id</span>: sort_by_population
+  - <span class="c-key">id</span>: newest
     <span class="c-key">type</span>: sort
-    <span class="c-key">by</span>: fields.population
-    <span class="c-key">order</span>: desc
+    <span class="c-key">by</span>: title
+    <span class="c-key">order</span>: asc
 
   - <span class="c-key">id</span>: cap
     <span class="c-key">type</span>: limit
     <span class="c-key">max</span>: <span class="c-str">"{{ inputs.max_items }}"</span></code></pre>
+            </div>
+            <div class="code-panel" id="tab-opencode" role="tabpanel" aria-labelledby="tab-btn-opencode" data-panel="opencode" tabindex="0" hidden>
+              <pre><code>{
+  <span class="c-key">"$schema"</span>: <span class="c-str">"https://opencode.ai/config.json"</span>,
+  <span class="c-key">"mcp"</span>: {
+    <span class="c-key">"servers"</span>: {
+      <span class="c-key">"wraith"</span>: {
+        <span class="c-key">"type"</span>: <span class="c-str">"remote"</span>,
+        <span class="c-key">"url"</span>: <span class="c-str">"http://localhost:8080/mcp"</span>,
+        <span class="c-key">"oauth"</span>: <span class="c-str">false</span>,
+        <span class="c-key">"headers"</span>: { <span class="c-key">"Authorization"</span>: <span class="c-str">"Bearer {env:WRAITH_PAT}"</span> }
+      }
+    }
+  }
+}</code></pre>
             </div>
             <div class="code-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" data-panel="docker" tabindex="0" hidden>
               <pre><code><span class="c-muted"># One image: web, API, MCP, scheduler, PostgreSQL, Tor &amp; nginx</span>
@@ -313,50 +352,71 @@ wraith status --client opencode --app-url http://localhost:8080</code>
     <section class="section demo-section" id="demo">
       <div class="container">
         <div class="section-head section-head-center">
-          <h2>An agent builds a scraper<br>in minutes.</h2>
-          <p class="section-lede">Real OpenCode session using Wraith over MCP: inspect a page, probe a recipe, create a source, preview a workflow, run a job and export 20 Turtle families from a Scrape This Site iframe demo. No edits or cuts — just sped up.</p>
+          <h2>One prompt.<br>Fourteen turtle families.</h2>
+          <p class="section-lede">Real OpenCode session using Wraith over MCP in a single tab: run the Turtles job, wait for it to finish and read all 14 families from the persisted results. No cuts — just sped up 5×.</p>
         </div>
 
         <figure class="demo-frame">
           <div class="shot-bar">
             <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="shot-title">OpenCode × Wraith MCP · Scrape This Site / Turtles</span>
+            <span class="shot-title">OpenCode × Wraith MCP · Turtles job / one session tab</span>
             <a class="shot-link" href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open GIF</a>
           </div>
-          <video controls preload="metadata" poster="assets/brand/readme-opencode-terminal.webp" width="1000" height="653" aria-label="OpenCode terminal session using Wraith MCP to scrape turtle families">
+          <video controls preload="metadata" poster="assets/brand/readme-opencode-terminal.webp" width="1000" height="712" aria-label="Single-tab OpenCode terminal session using Wraith MCP to run the Turtles job and list 14 turtle families">
             <source src="assets/brand/readme-opencode-demo.webm" type="video/webm">
-            <img src="assets/brand/readme-opencode-demo.gif" alt="OpenCode terminal session using Wraith MCP to scrape turtle families" width="1000" height="653" loading="lazy">
+            <img src="assets/brand/readme-opencode-demo.gif" alt="Single-tab OpenCode terminal session using Wraith MCP to run the Turtles job and list 14 turtle families" width="1000" height="712" loading="lazy">
           </video>
         </figure>
         <div class="demo-notes">
-          <p class="demo-caption">Silent screen recording, sped up. <a href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open the recording as a GIF</a>.</p>
+          <p class="demo-caption">Silent screen recording of a single-tab OpenCode session, sped up 5×. <a href="assets/brand/readme-opencode-demo.gif" target="_blank" rel="noreferrer">Open the recording as a GIF</a>.</p>
           <details class="demo-transcript">
             <summary>Text summary of this demo</summary>
-            <p>OpenCode asks Wraith MCP to inspect the Scrape This Site iframe demo, probes a recipe for the 14 turtle families, creates a source, previews a workflow and runs a job. The exported result keeps 20 selected rows.</p>
+            <p>OpenCode calls Wraith MCP to run the Turtles job with <code>wait=true</code>, reads the latest job results and renders the 14 turtle families as a table. The Turtles source follows the Scrape This Site iframe and each family detail page; the workflow filters empty rows, reshapes fields, dedupes by URL and title, sorts by title and caps output at 20. The seeded workspace was created from a live scrape of that public demo.</p>
           </details>
         </div>
 
         <div class="shot-grid">
           <figure class="shot-card">
             <div class="shot-window">
-              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Source · recipe &amp; fields</span></div>
-              <img src="assets/brand/readme-turtle-source.webp" alt="Wraith source page showing the Turtle recipe, fields and egress mode" loading="lazy" width="1600" height="1111">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Overview · collection posture</span></div>
+              <img src="assets/brand/readme-wraith-overview.webp" alt="Wraith overview with collection posture, egress summary, agent connection and delivery health" loading="lazy" width="1600" height="1120">
             </div>
-            <figcaption><strong>Source recipe</strong><span>Selectors, fields and transforms in versioned YAML.</span></figcaption>
+            <figcaption><strong>Collection posture</strong><span>Results today, active and paused jobs, egress mix, agent readiness and delivery health in one view.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Connect · MCP endpoint</span></div>
+              <img src="assets/brand/readme-wraith-connect.webp" alt="Wraith Connect page showing the MCP endpoint, readiness test and client snippets" loading="lazy" width="1600" height="1120">
+            </div>
+            <figcaption><strong>Connect an agent</strong><span>Test the endpoint and copy a ready snippet for OpenCode, Claude Code, Codex or any MCP client.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Source · recipe &amp; fields</span></div>
+              <img src="assets/brand/readme-turtle-source.webp" alt="Wraith source page showing the Turtles iframe recipe, fields, egress mode and sample preview" loading="lazy" width="1600" height="1120">
+            </div>
+            <figcaption><strong>Source recipe</strong><span>Selectors, follow-up detail pages and transforms in versioned YAML.</span></figcaption>
           </figure>
           <figure class="shot-card">
             <div class="shot-window">
               <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Job · workflow &amp; timeline</span></div>
-              <img src="assets/brand/readme-turtle-job.webp" alt="Wraith job page showing the Turtle workflow, timeline and runs" loading="lazy" width="1600" height="1111">
+              <img src="assets/brand/readme-turtle-job.webp" alt="Wraith job page showing the Turtles workflow, timeline, delivery channels and revisions" loading="lazy" width="1600" height="1120">
             </div>
-            <figcaption><strong>Job workflow</strong><span>Filter, dedupe, sort and cap — previewed before every run.</span></figcaption>
+            <figcaption><strong>Job workflow</strong><span>Filter, reshape, dedupe, sort and cap — previewed before every run.</span></figcaption>
           </figure>
           <figure class="shot-card">
             <div class="shot-window">
               <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Results · persisted rows</span></div>
-              <img src="assets/brand/readme-turtle-results.webp" alt="Wraith results table showing persisted Turtle job results" loading="lazy" width="1600" height="1394">
+              <img src="assets/brand/readme-turtle-results.webp" alt="Wraith results table showing the 14 persisted turtle families with search, filters and exports" loading="lazy" width="1600" height="1400">
             </div>
             <figcaption><strong>Persisted results</strong><span>Every selected item is saved, searchable and exportable as CSV or JSON.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-window">
+              <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Delivery · channels &amp; health</span></div>
+              <img src="assets/brand/readme-wraith-delivery.webp" alt="Wraith delivery page with channel health, signed webhook setup and delivery log" loading="lazy" width="1600" height="1120">
+            </div>
+            <figcaption><strong>Signed delivery</strong><span>Webhooks, Slack and Discord with health checks, retries and delivery history.</span></figcaption>
           </figure>
         </div>
       </div>

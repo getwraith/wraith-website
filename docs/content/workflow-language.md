@@ -52,6 +52,49 @@ steps:
           return item
 ```
 
+## Worked example: turtle families
+
+![Wraith job page with the Turtles workflow, timeline, delivery channels and revisions](./img/readme-turtle-job.webp)
+
+The Turtles demo workflow from the [source recipe](extracting-fields.md#worked-example-turtle-families-in-an-iframe)
+filters empty rows, reshapes custom fields, dedupes, sorts and caps output:
+
+```yaml
+version: 1
+inputs:
+  max_items: 20
+
+steps:
+  - id: keep
+    type: filter
+    when: "{{ item.title | length > 0 and item.content | length > 0 }}"
+
+  - id: shape
+    type: set
+    fields:
+      family: "{{ item.title | trim }}"
+      common_name: "{{ item.fields.common_name | default('') | trim }}"
+      image: "{{ item.fields.image | default('') | trim }}"
+
+  - id: dedupe
+    type: dedupe
+    by: [url, title]
+
+  - id: newest
+    type: sort
+    by: title
+    order: asc
+
+  - id: cap
+    type: limit
+    max: "{{ inputs.max_items }}"
+```
+
+The job stores the workflow-selected rows and makes them searchable and
+exportable on the Results page:
+
+![Wraith results table with the 14 persisted turtle families, search, filters and export actions](./img/readme-turtle-results.webp)
+
 ## Items
 
 ```json
@@ -94,6 +137,8 @@ Wraith only collects and shapes data; it does not call an LLM or enrich items in
 For each step: input count, output count, duration, warnings, representative samples. Conditions expose `yes`/`no` counts plus nested results. Final items and a delivery payload preview are included. Previews run on a cached source sample and report `sample_freshness` (`sample_id`, `created_at`, `item_count`, `previewed_count`, `truncated`) per source. Sample snapshots preserve full item content so preview rules see the same text as live runs; if `sample_limit` omits sampled items, the preview returns a warning. Refresh is explicit.
 
 ## Runs and selected results
+
+![Wraith runs page showing source and job run history with filters and export controls](./img/readme-wraith-runs.webp)
 
 - Job runs persist workflow-selected results (`selected_items`, up to 1,000 per run) alongside step stats, warnings and per-source outcomes.
 - The job page header shows a stacked results timeline graph (x-axis time, y-axis results per day, split into new and existing results); the **Results** section groups items by job and links to a per-job interactive results table.

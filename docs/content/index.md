@@ -3,6 +3,16 @@
 Wraith is a self-hosted, MCP-first collector for public web data. Connect your
 own agent over MCP; the web app is for setup, inspection, exports and manual edits.
 
+## Screenshots
+
+![Wraith overview showing collection posture, egress mix, agent connection and delivery health](./img/readme-wraith-overview.webp)
+
+![Single-tab OpenCode session using Wraith MCP to run the Turtles job and list the 14 turtle families](./img/readme-opencode-demo.gif)
+
+The recording is a real OpenCode session using one session tab over MCP; the
+public Turtles demo source, workflow and seeded workspace are described in
+[Workflows and jobs](workflow-language.md#worked-example-turtle-families).
+
 ## Quick start
 
 Wraith ships as a **single all-in-one Docker image** — web app, API, MCP server,

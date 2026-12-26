@@ -56,6 +56,8 @@ If invitations were added, the final step lists their one-time links. Open the
 workspace to continue, create tokens for agents under **Settings → Your MCP
 access tokens**, or connect an agent through [MCP](mcp.md).
 
+![Wraith overview after setup with collection posture, agent readiness and delivery status](./img/readme-wraith-overview.webp)
+
 ## Headless setup (HTTP API)
 
 The wizard calls the same public HTTP endpoints, so agents and scripted installs

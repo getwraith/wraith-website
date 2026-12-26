@@ -59,6 +59,14 @@ docker compose --env-file .env -f compose.yaml up -d --build
 The **Agent** page in the web UI shows the endpoint, readiness, and a copyable
 client configuration snippet. It never displays the token value.
 
+![Wraith Connect page showing the remote MCP endpoint, readiness test and client configuration snippets](./img/readme-wraith-connect.webp)
+
+Personal tokens, workspace members, the proxy pool and audit events live under
+the tabbed **Settings** view; each token inherits its owner's role and
+permissions.
+
+![Wraith settings page with personal MCP tokens, team invitations, proxy pool and audit tabs](./img/readme-wraith-settings.webp)
+
 ### Companion CLI
 
 Install the published CLI with Node.js 20+:

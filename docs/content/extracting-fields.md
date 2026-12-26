@@ -68,6 +68,53 @@ Built-in transforms (applied in order after regex/default): `trim`, `collapse_wh
 - Empty selector matches become empty fields and are omitted from `fields`; they are not stored as empty strings.
 - Extra fields never affect which elements match; they only shape each matched item.
 
+### Worked example: turtle families in an iframe
+
+![Wraith source page showing the Turtles iframe recipe, custom fields, egress mode and sample preview](./img/readme-turtle-source.webp)
+
+The seeded demo scrapes the public Scrape This Site frames sandbox. The listing
+lives inside `?frame=i`; `follow: true` opens each family detail page and merges
+`article_fields` into the same item. `common_name` and `image` become custom
+fields:
+
+```yaml
+steps:
+  - goto: "?frame=i"
+  - wait_for: body
+
+extract:
+  item: div.turtle-family-card
+  fields:
+    title:
+      from: [h3.family-name]
+      transforms: [collapse_whitespace]
+    url:
+      from: [a.btn]
+      attribute: href
+      transforms: [absolute_url]
+    content:
+      from: [h3.family-name]
+      transforms: [collapse_whitespace]
+    image:
+      from: [img.turtle-image]
+      attribute: src
+      transforms: [absolute_url]
+  follow: true
+  article_fields:
+    content:
+      from: [p.lead]
+      transforms: [strip_html, collapse_whitespace]
+    common_name:
+      from: [strong.common-name]
+      transforms: [collapse_whitespace]
+  max_items: 20
+```
+
+The public demo uses direct egress because the target is an explicit scraping
+sandbox; Tor remains the default and fails closed for real sources. The
+[workflow example](workflow-language.md#worked-example-turtle-families) trims and
+reshapes these fields before storage and delivery.
+
 ## JSON API fields
 
 For the `json` engine, `json.fields` maps **your output field name** to a dotted path in the response object (with `{path}` interpolation):

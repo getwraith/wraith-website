@@ -6,6 +6,8 @@ under **Delivery** in the web app or through the agent tools
 `list_deliveries`, `retry_delivery`, `rotate_channel_secret`,
 `delete_channel`).
 
+![Wraith delivery page with channel health, signed webhook configuration and delivery log](./img/readme-wraith-delivery.webp)
+
 ## Channel types
 
 | Type | Best for | Response format |
