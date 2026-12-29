@@ -169,7 +169,7 @@
           </li>
           <li>
             <span class="step-num">4</span>
-            <div><h3>Run &amp; deliver</h3><p>Schedule jobs or trigger them manually. Results are persisted, exported as CSV/JSON and delivered with signed webhooks.</p></div>
+            <div><h3>Run &amp; deliver</h3><p>Schedule jobs or trigger them manually. Results are persisted, exported as CSV/JSON and delivered via signed webhooks, Slack/Discord, SFTP, local attached volumes or Apprise.</p></div>
           </li>
         </ol>
 
@@ -416,7 +416,7 @@ wraith status --client opencode --app-url http://localhost:8080</code>
               <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">Delivery · channels &amp; health</span></div>
               <img src="assets/brand/readme-wraith-delivery.webp" alt="Wraith delivery page with channel health, signed webhook setup and delivery log" loading="lazy" width="1600" height="1120">
             </div>
-            <figcaption><strong>Signed delivery</strong><span>Webhooks, Slack and Discord with health checks, retries and delivery history.</span></figcaption>
+            <figcaption><strong>Multi-channel delivery</strong><span>Signed webhooks, Slack, Discord, SFTP, local folders on attached volumes and Apprise with health checks, retries and delivery history.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -433,7 +433,7 @@ wraith status --client opencode --app-url http://localhost:8080</code>
           <article class="feature-col">
             <div class="feature-col-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span><div><h3>Core features</h3><p>Build, verify and run collections</p></div></div>
             <ul class="check-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>37 remote MCP tools with OAuth/SSO or personal tokens</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>38 remote MCP tools plus guidance resources, prompts and capability schemas, with OAuth/SSO or personal tokens</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Repeatable recipes: CSS selectors, attributes, regex and transforms</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>JSON API and sitemap extractors</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Versioned workflows with filter, dedupe, sort, set and conditions</span></li>
@@ -458,8 +458,8 @@ wraith status --client opencode --app-url http://localhost:8080</code>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>OIDC SSO with admin/operator group mapping</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Viewer, operator and admin roles plus per-user permissions</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>First-run setup wizard, team invitations, ownership handover and automatic offboarding transfer</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Audit log, encrypted channel URLs and credentials at rest</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>HMAC-signed webhooks with timestamps and idempotency keys; Slack, Discord and generic delivery with retries</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Audit log, encrypted destination URLs/credentials and scoped local delivery volume at rest</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>HMAC-signed webhooks with timestamps and idempotency keys; Slack, Discord, SFTP, local folder on an attached volume and Apprise delivery with retries</span></li>
             </ul>
           </article>
         </div>

@@ -32,12 +32,15 @@ web UI links to it using `WRAITH_DOCS_PUBLIC_URL`.
 - **`api` (`services/api/wraith_api`)** — FastAPI routes, auth sessions, RBAC,
   personal MCP tokens, proxy endpoints, audit log and internal worker endpoints.
 - **`mcp` (`services/mcp/wraith_mcp`)** — Streamable HTTP MCP server. Verifies
-  personal tokens, forwards the account role to every tool call, and passes API
-  payloads through to the agent (including page text, HTML, items and samples).
+  personal tokens, forwards the account role to every tool call, passes API
+  payloads through to the agent (including page text, HTML, items and samples),
+  and exposes guidance resources (`wraith://guide/*`, `wraith://examples/*`,
+  `wraith://capabilities`), prompts and capability schemas.
 - **`orchestrator` (`services/orchestrator`)** — Go + River scheduling, retries
   and outbox relay.
 - **`worker` (`services/worker/wraith_worker`)** — Python scraping, extraction,
-  workflows, previews and delivery formatting.
+  workflows, previews, delivery formatting and destination adapters (SFTP,
+  confined local folder and Apprise).
 - **`anonymity`** — fail-closed egress (`tor`, vetted `proxies`, explicit
   `direct`) with header scrubbing and circuit rotation.
 - **`postgres`** — durable state for sources, jobs, runs, items, delivery,
@@ -64,7 +67,8 @@ sequenceDiagram
     W->>DB: items, sample snapshot, run counts
     W->>DB: delivery outbox events
     O->>API: relay delivery
-    API->>E: send channel webhook
+    API->>E: send webhook / Slack / Discord
+    API->>API: write local file / upload SFTP / send Apprise
 ```
 
 Per-source egress is explicit: `tor` (default, fails closed), `proxies`
@@ -116,10 +120,10 @@ flowchart TB
       engine --> browser["browser_engine.py"]
       engine --> recipe["recipe.py + extraction.py"]
       executor --> resolver["egress_resolver.py"]
-      executor --> delivery["delivery.py + channels.py"]
+      executor --> delivery["delivery.py + channels.py + destinations.py"]
     end
     subgraph mcpw["services/mcp"]
-      server["server.py (31 tools)"] --> client["wraith_core.api_client"]
+      server["server.py (38 tools + resources/prompts)"] --> client["wraith_core.api_client"]
       remote["remote.py (Streamable HTTP + personal tokens)"]
     end
     subgraph gor["services/orchestrator"]
@@ -149,10 +153,11 @@ flowchart TB
 - **Frontend composition.** Route files under `services/web/app/` are shells;
   shared UI lives in `components/`, docs links in `lib/docs.ts` (defaulting to
   the hosted docs on the Wraith website).
-- **MCP is the only agent surface.** `wraith_mcp.server` defines the 31 tools
-  once; `wraith_mcp.remote` wraps them in Streamable HTTP using per-account
-  personal tokens (no shared env token). The verified account role is forwarded
-  to API calls so viewer tokens are read-only.
+- **MCP is the only agent surface.** `wraith_mcp.server` defines the 38 tools
+  plus guidance resources and prompts once; `wraith_mcp.remote` wraps them in
+  Streamable HTTP using per-account personal tokens (no shared env token). The
+  verified account role is forwarded to API calls so viewer tokens are
+  read-only.
 - **Online hosting uses TLS.** Web and MCP bind loopback by default; the
   `tls` Compose profile adds Caddy on 80/443 with `WRAITH_MCP_REQUIRE_HTTPS=1`
   and `COOKIE_SECURE=1`. Docs are hosted by the website repository, not shipped
