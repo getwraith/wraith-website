@@ -115,6 +115,9 @@ sandbox; Tor remains the default and fails closed for real sources. The
 [workflow example](workflow-language.md#worked-example-turtle-families) trims and
 reshapes these fields before storage and delivery.
 
+For per-item attachments, archives, documents and structured text payloads, see
+[Files, archives and formats](files-and-formats.md).
+
 ## JSON API fields
 
 For the `json` engine, `json.fields` maps **your output field name** to a dotted path in the response object (with `{path}` interpolation):

@@ -112,6 +112,7 @@ the operator-supplied proxy pool, see [Team, SSO and access](team-and-access.md)
 | [Connect an agent](mcp.md) | Remote MCP endpoint, personal tokens, client setup and HTTPS hosting |
 | [Team, SSO and access](team-and-access.md) | Roles, OIDC SSO, personal tokens, per-source egress, proxy pool and audit log |
 | [Recipes & fields](extracting-fields.md) | Source recipes, CSS/JSON extraction, custom fields, transforms and exports |
+| [Files, archives & formats](files-and-formats.md) | Per-item files stage, supported archive/document/text formats, limits, scanning and limitations |
 | [Workflows & jobs](workflow-language.md) | Workflow YAML steps, Jinja expressions, preview and job runs |
 | [Channels & delivery](delivery.md) | Signed webhooks, Slack/Discord, safe setup, retries and delivery log |
 | [Data model](entities.md) | Sources, samples, items, workflows, jobs, runs, channels and deliveries |
