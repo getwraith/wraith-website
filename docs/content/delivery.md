@@ -15,12 +15,13 @@ under **Delivery** in the web app or through the agent tools
 | **Webhook** | Your own service, automation or archive | JSON `POST` signed with HMAC-SHA256 |
 | **Slack** | A Slack channel via an incoming webhook | Slack blocks; first 10 items per digest |
 | **Discord** | A Discord channel via an incoming webhook | Discord embeds; first 10 items per digest |
+| **SFTP** | A remote server or partner drop folder | JSON files uploaded to an SFTP directory |
+| **Local folder** | A mounted host/attached volume or NAS folder | JSON files written atomically to a directory inside the delivery volume |
+| **Apprise** | Telegram, email, chat services, webhooks and 80+ Apprise integrations | Apprise notification messages via one or more Apprise service URLs |
 
-Wraith delivers only to HTTP(S) endpoints (generic signed webhooks, Slack
-incoming webhooks and Discord webhooks). There is no email/SMTP channel: use a
-webhook to your own relay or automation if you need mail, chat, enrichment or
-formatting. Wraith only collects and delivers the fields shown below; any AI
-analysis is your downstream system's job.
+Wraith only collects and delivers the fields shown below; any AI analysis is
+your downstream system's job. There is no standalone `email` channel type; use
+an Apprise `mailto://` URL (or a webhook relay) if you need mail notifications.
 
 Every channel has a delivery mode:
 
@@ -32,16 +33,66 @@ Every channel has a delivery mode:
 Disabled channels are skipped cleanly: the delivery log records `skipped` and
 no request is made. Re-enable the channel and retry the delivery when ready.
 
+### SFTP destinations
+
+Create an SFTP channel with a URL such as
+`sftp://user:password@host:22/exports/wraith`. JSON result files are written to
+that directory (created if missing) using a temporary remote filename and an
+atomic rename. Per-item mode uploads one file per selected item.
+
+Optional URL query parameters (all stored encrypted with the URL):
+
+- `key=/path/to/private_key` and optional `passphrase=…` for key auth (mount the
+  key into the API container, or use password auth).
+- `known_hosts=/path/to/known_hosts` to verify the server against a mounted
+  known-hosts file.
+- `host_key=SHA256:…` to pin a server host-key fingerprint.
+- `insecure=true` to explicitly trust unknown host keys (not recommended).
+- `timeout=15` connection timeout in seconds (1–120).
+
+Without `host_key` or `insecure=true`, Wraith verifies the server against
+`known_hosts` (or the system known-hosts file) and rejects unknown hosts.
+
+### Local folder destinations (attached volume)
+
+Create a local channel with `local://exports/weekly` (relative to
+`WRAITH_LOCAL_DELIVERY_DIR`) or `file:///absolute/path` / an absolute path
+inside that directory. The default root is `/app/data/deliveries` for the
+composable stack and `/data/deliveries` for the all-in-one image; set
+`WRAITH_LOCAL_DELIVERY_DIR` to change it. The compose files mount
+`${WRAITH_LOCAL_DELIVERY_HOST_DIR:-./wraith-deliveries}` at that location so
+files land on a host directory outside the container.
+
+JSON files are written atomically with mode `0600`; digest mode writes one file
+per delivery and per-item mode writes one file per selected item. Path
+traversal, symlink escapes and paths outside the configured root are rejected
+at validation and again at delivery time.
+
+### Apprise destinations
+
+Create an Apprise channel with one or more comma-separated Apprise service URLs
+(for example `json://host/path` or `tgram://bot_token/chat_id`,
+`mailto://user:pass@smtp.example.com`). Wraith validates the URLs when the
+channel is saved, stores them encrypted and sends a human-readable digest or
+per-item notification through the Apprise library. Apprise URLs can contain
+service tokens; they are masked in API/UI responses and error messages.
+
 ## Safe setup
 
-- **HTTPS only.** Plain HTTP is rejected except for explicitly allowed local
-  development (`WRAITH_ALLOW_PRIVATE_WEBHOOKS=1`, which also allows loopback and
-  private addresses). By default loopback, private, link-local and credentialed
-  URLs are rejected to reduce SSRF/exfiltration risk.
-- **Encrypted at rest.** Destination URLs and webhook signing secrets are
-  encrypted with the instance secret. The UI and MCP list responses only expose
-  a masked URL (`https://host/…tail`) and `has_signing_secret`; the raw URL is
-  never returned.
+- **Destination-aware validation.** Webhooks/Slack/Discord require HTTPS and
+  reject credentialed URLs; plain HTTP, loopback, private, link-local and
+  credentialed HTTP URLs are rejected unless explicitly allowed for trusted
+  local delivery (`WRAITH_ALLOW_PRIVATE_WEBHOOKS=1` or
+  `WRAITH_ALLOW_PRIVATE_DESTINATIONS=1`). SFTP requires `sftp://user@host/path`
+  and validates host keys by default. Local paths must stay inside the
+  configured delivery volume. Apprise URLs must parse to at least one supported
+  service.
+- **Encrypted at rest.** Destination URLs (including SFTP credentials/options
+  and Apprise tokens), custom headers and webhook signing secrets are encrypted
+  with the instance secret. The UI and MCP list responses only expose a masked
+  destination (`https://host/…tail`, `sftp://user@host/…tail`, `json://…`, or
+  `local://relative/path`) and `has_signing_secret`; the raw URL is never
+  returned.
 - **Per-channel signing secret with overlap rotation.** Generic webhook
   channels receive a `whsec_…` secret shown once at creation. Rotating with
   `rotate_channel_secret` (or the UI) accepts `overlap_hours` (default 24) so
@@ -59,7 +110,8 @@ no request is made. Re-enable the channel and retry the delivery when ready.
   `batch_window_minutes` to coalesce digest items across runs into one message,
   and `rate_limit_per_minute`; deferred attempts are retried without consuming
   the channel's budget.
-- **Test before wiring.** `Test` sends a signed `job.test` payload and records
+- **Test before wiring.** `Test` sends a signed `job.test` payload (or writes
+  an SFTP/local test file, or sends an Apprise test notification) and records
   the latest test result and error on the channel without touching job runs.
 
 ## Webhook payloads
@@ -147,13 +199,20 @@ def verify(secret: str, headers: dict, body: bytes, tolerance: int = 300) -> boo
 - **A signed webhook** to your own API, n8n/Zapier/Make, a data lake or a
   spreadsheet automation. Verify `X-Wraith-Signature` and dedupe with
   `X-Wraith-Delivery`.
+- **SFTP or local folder** for archival drops to a partner/server or an
+  attached NAS/host volume that downstream tools watch.
+- **Apprise** for Telegram, email, chat and other notification services
+  without writing a custom relay.
 - **Reuse or move channels.** Duplicate a channel to get an independent copy
   with a fresh signing secret, or transfer an unattached channel to another
   workspace from its Delivery card (permissions in the target workspace are
   checked).
 - **One channel per audience** (for example `#ops-alerts`, `#data-review`, or a
   per-customer webhook) and attach it to the jobs that should feed it.
-- **Outbound network path.** Channels use the instance's configured outbound
-  egress settings (Tor by default for online instances). Hosted deployments can
-  set `WRAITH_ALLOW_PRIVATE_WEBHOOKS=1` only when delivering to a trusted
+- **Outbound network path.** HTTP webhook/Slack/Discord deliveries use the
+  instance's configured outbound egress settings (Tor by default for online
+  instances). SFTP and Apprise connect directly to the operator-configured
+  destination; local channels perform no network request. Hosted deployments
+  should enable `WRAITH_ALLOW_PRIVATE_WEBHOOKS=1` /
+  `WRAITH_ALLOW_PRIVATE_DESTINATIONS=1` only when delivering to a trusted
   internal/local receiver intentionally.

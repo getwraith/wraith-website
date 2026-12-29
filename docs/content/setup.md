@@ -58,6 +58,23 @@ access tokens**, or connect an agent through [MCP](mcp.md).
 
 ![Wraith overview after setup with collection posture, agent readiness and delivery status](./img/readme-wraith-overview.webp)
 
+### Attaching local delivery storage
+
+Local folder delivery channels write only inside `WRAITH_LOCAL_DELIVERY_DIR`
+(default `/data/deliveries` in all-in-one, `/app/data/deliveries` in Compose).
+Mount a host directory or NAS path at that directory to keep delivery files
+outside the container:
+
+```bash
+docker run -d --name wraith -p 8080:8080 \
+  -v wraith-data:/data -v /srv/wraith-exports:/data/deliveries \
+  ghcr.io/getwraith/wraith:latest
+```
+
+Then create a local channel such as `local://exports/weekly`. Paths outside the
+configured delivery directory are rejected. Compose mounts
+`${WRAITH_LOCAL_DELIVERY_HOST_DIR:-./wraith-deliveries}` at the same location.
+
 ## Headless setup (HTTP API)
 
 The wizard calls the same public HTTP endpoints, so agents and scripted installs

@@ -98,11 +98,14 @@ a new token. For Codex/Mistral TOML configs, pass `--token`/`WRAITH_PAT` to
 reuse an existing token. Use `--token <personal-token>` (or `WRAITH_PAT`) to
 skip sign-in, `--config <path>` to choose a file, `--print` to preview, or
 `--yes` for non-interactive setup. Codex and Mistral use `WRAITH_PAT` as an
-env reference and print the export line.
+env reference and print the export line. Add `--write-instructions` (and
+optionally `--instructions-path`) to write or update a marked Wraith MCP
+section in `AGENTS.md`.
 
 `wraith doctor` / `wraith status` validates the app, MCP health, the personal
-token, the negotiated MCP protocol version and the available tool count; add
-`--json` for machine-readable output. Pass `--token`/`WRAITH_PAT` or
+token, the negotiated MCP protocol version, CLI/server versions, expected tool
+compatibility and the capability schema version/counts; add `--json` for
+machine-readable output. Pass `--token`/`WRAITH_PAT` or
 `--client <id|auto>` to read the saved token from that client config without
 copying it by hand. `wraith uninstall --client <id|auto>` removes only the
 Wraith entry. The CLI speaks the modern stateless MCP protocol first and falls
@@ -117,7 +120,16 @@ wraith jobs
 wraith run 15 --wait
 wraith results 15
 wraith export 15 --format csv --output results.csv
+wraith guide canonical-flow
+wraith capabilities
+wraith recipe validate recipe.yml
+wraith recipe probe --url https://example.com --engine http recipe.yml
+wraith workflow validate workflow.yml
+wraith workflow preview --source-ids 1,2 workflow.yml
 ```
+
+Tool failures print their structured remediation (`field`, `expected`, `hint`,
+`docs_resource`) to stderr so agents and operators can fix inputs directly.
 
 The package is published as `@getwraith/cli`; install with `npm install -g
 @getwraith/cli` or run from a checkout with `node services/cli/bin/wraith.mjs`.
@@ -378,11 +390,25 @@ Example local client config:
 `scripts/wraith-mcp.sh` wraps this stdio command. Remote Streamable HTTP is the
 recommended path; stdio is for local-only setups.
 
+## Guidance resources and prompts
+
+Beyond tools, the server exposes MCP resources and prompts:
+
+- Guide resources: `wraith://guide/canonical-flow`, `recipes`, `transforms`,
+  `workflows`, `formats`, `egress`, `delivery`, plus `wraith://capabilities`
+  and `wraith://examples/*`.
+- Prompts: `build_scraper`, `fix_recipe`, `review_workflow`, `troubleshoot_run`.
+
+Resources and prompts are served in both modern stateless and legacy session
+protocols, and over stdio.
+
 ## Tools
 
-37 tools are exposed; the main flow is:
+38 tools are exposed; the main flow is:
 
-1. `wraith_overview` — counts of sources, jobs and pending/sent delivery.
+1. `wraith_overview` / `wraith_capabilities` — counts of sources, jobs and
+   pending/sent delivery, plus supported extractors, transforms, formats,
+   limits, egress modes and examples.
 2. `list_sources`, `get_source`, `list_jobs`, `get_job` — understand current state.
 3. `fetch_page`, `browser_render`, `analyze_page` — inspect a target anonymously;
    returns page text, optional HTML, DOM structure/counts, links and analysis data.
@@ -415,8 +441,10 @@ recommended path; stdio is for local-only setups.
 8. `list_items` — inspect stored items with full titles, content and field values.
 9. `list_channels`, `create_channel`, `update_channel`, `test_channel`,
    `rotate_channel_secret`, `queue_status`, `list_deliveries`,
-   `retry_delivery` — delivery. Channels accept HTTPS destinations only and
-   generic webhooks return a one-time `signing_secret` for HMAC verification
+   `retry_delivery` — delivery. Channels support signed webhooks, Slack,
+   Discord, SFTP uploads, local folders on the attached delivery volume and
+   Apprise service URLs; generic webhooks return a one-time `signing_secret`
+   for HMAC verification
    (`X-Wraith-Signature`, `X-Wraith-Timestamp`, `X-Wraith-Delivery`). See
    [Channels & delivery](delivery.md) for payloads and verification.
 10. `delete_source`, `delete_job`, `delete_channel` — only on explicit operator
@@ -424,7 +452,12 @@ recommended path; stdio is for local-only setups.
 
 Tools return MCP structured content objects (with matching JSON text). Tool
 failures use MCP error results (`isError: true`) whose text is
-`{"ok": false, "error": "...", "error_type": "..."}`. Error categories are stable
+`{"ok": false, "error": "...", "error_type": "...", "hint": "...",
+"docs_resource": "...", "retryable": ...}` (with `field`/`expected` for input
+validation failures). Validation tools add coaching metadata (normalized
+recipe/workflow, lint warnings/suggestions, available extractors/transforms,
+examples); mutation/preview tools add `next_steps` and sample-freshness hints.
+Error categories are stable
 and non-sensitive (`timeout`, `blocked`, `unreachable`, `selector_not_found`,
 `empty_page`, `validation_error`, `not_found`, `permission_denied`, `conflict`,
 `run_failed`, `browser_render_failed`, and similar); internal route, proxy and

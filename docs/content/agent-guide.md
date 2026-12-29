@@ -24,6 +24,24 @@ naming see [Extracting fields](extracting-fields.md).
 - Workflow edits create versions; do not run a whole job just to fix a delivery
   channel.
 
+## Guidance resources, prompts and capabilities
+
+Read these MCP resources before building (the server instructions point to them):
+`wraith://guide/canonical-flow`, `wraith://guide/recipes`,
+`wraith://guide/transforms`, `wraith://guide/workflows`,
+`wraith://guide/formats`, `wraith://guide/egress`,
+`wraith://guide/delivery`, `wraith://capabilities`, and
+`wraith://examples/*` (http recipe, JSON recipe, feed/files recipe, workflow,
+TeX-comment `extract_lines` configuration).
+
+`wraith_capabilities()` returns the same capability schema as structured data:
+extractors, transforms (including `extract_lines` option schema), workflow step
+types, supported file formats, archive/file limits, egress modes, examples,
+resource URIs and prompt names.
+
+Prompts for client UIs that support them: `build_scraper`, `fix_recipe`,
+`review_workflow`, `troubleshoot_run`.
+
 ## Canonical build sequence
 
 1. `wraith_overview()` — check current source/job/delivery counts.
@@ -35,6 +53,10 @@ naming see [Extracting fields](extracting-fields.md).
    selector's matches without mutating anything.
 5. `validate_recipe(recipe)` then `probe_recipe(url, recipe, engine)` — test
    extraction and get sample items without creating a source or revision.
+   Validation responses include `normalized_recipe`, `errors`, lint `warnings`
+   and structured `suggestions` (`code`, `severity`, `message`, `field`,
+   `docs_resource`, optional `example`), available extractors/transforms,
+   examples and `docs_resource`.
 6. Before creating a source, confirm the operator's access mode for that source
    (`tor`, `proxies`, or `direct`) unless they already stated it in their
    request; ask one concise question per source and never assume silently.
@@ -44,14 +66,20 @@ naming see [Extracting fields](extracting-fields.md).
    the DOM outline/selector counts, update the recipe and retry.
 8. `validate_workflow(workflow)` then `preview_workflow(workflow, [source_id])` —
    check per-step `in`/`out`, duplicates, warnings, sample timestamps and final count.
+   Validation returns `normalized_workflow`, lint `warnings`/`suggestions` and
+   available step types. Previews add `sample_state`, `sample_stale_sources`,
+   missing sample-field suggestions and `next_steps`; refresh stale samples first.
+   Mutation/preview tools return `next_steps` and `sample_state` hints; source
+   list/get responses include per-source `sample_state`.
 9. `create_job(name, source_ids=[...], workflow=workflow, ...)`.
 10. `run_job(job_id, wait=true, timeout=120)` (or poll `list_runs(job_id=...)` /
     `get_run(run_id)` / `wait_for_run(run_id)`) until status is `success`,
     `partial`, `error` or `cancelled`. `get_run` and `list_job_results` return
     the selected results with full field values; `export_job_results` returns CSV/JSON.
 11. `list_items(source_id=...)` to inspect stored items, field values and schema.
-12. Only if requested: `create_channel(...)` (generic webhooks return a
-    one-time `signing_secret`), `test_channel(channel_id)`, attach channels to
+12. Only if requested: `create_channel(...)` (webhook, Slack, Discord, SFTP,
+    local folder on the attached delivery volume, or Apprise; generic webhooks
+    return a one-time `signing_secret`), `test_channel(channel_id)`, attach channels to
     jobs, then check `queue_status()` / `list_deliveries()`. `update_channel`,
     `rotate_channel_secret` and `delete_channel` are available for management;
     `delete_channel` is destructive and needs an explicit request.
@@ -61,31 +89,32 @@ A successful setup ends with a source whose sample extracts the intended
 fields, a previewed workflow and a job whose latest run is `success` (or
 `partial` only when the warning is understood).
 
-## MCP tools (37)
+## MCP tools (38)
 
 | Tool | Arguments | Returns / notes |
 |---|---|---|
-| `wraith_overview` | none | source/job counts, pending/sent delivery, hint |
-| `list_sources` | none | sources with recipes, engines, schedules, status |
-| `get_source` | `source_id` | source, revisions, latest sample with full item values |
+| `wraith_overview` | none | source/job counts, pending/sent delivery, capability version, hint |
+| `wraith_capabilities` | none | extractors, transforms/`extract_lines` schema, workflow steps, formats, limits, egress modes, examples and resource URIs |
+| `list_sources` | none | sources with recipes, engines, schedules, status and `sample_state` freshness |
+| `get_source` | `source_id` | source, revisions, latest sample with full item values and `sample_state` |
 | `fetch_page` | `url`, `include_html=false`, `max_chars=8000`, `egress_mode="tor"` | anonymous HTTP fetch with text, HTML (optional), links, DOM outline and counts |
 | `browser_render` | `url`, `wait_ms=1500`, `include_html=false`, `max_chars=8000`, `egress_mode="tor"` | stealth-browser render with text, DOM outline, consent/settle handling; pass `include_html=true` only when raw HTML is needed |
 | `analyze_page` | `url`, `egress_mode="tor"` | analysis payload with candidate selectors, field names, notes and draft recipe |
 | `probe_recipe` | `url`, `recipe`, `engine="http"`, `egress_mode="tor"` | run a recipe without saving; returns count, route, warnings and sample items |
 | `inspect_dom` | `url`, `selector`, `render=false`, `wait_ms=1500`, `egress_mode="tor"` | matching DOM elements (tag, classes, id, text, HTML) |
-| `validate_recipe` | `recipe` (YAML or JSON string) | `{ok, errors, recipe}` |
+| `validate_recipe` | `recipe` (YAML or JSON string) | `{ok, errors, normalized_recipe, recipe, warnings, suggestions, available_extractors, available_transforms, examples, docs_resource}` |
 | `create_source` | `name`, `base_url`, `recipe`, `engine="http"`, `egress_mode` (required: `tor`, `proxies` or `direct`), `proxy_selector=""` (optional provider/tag/country/ASN/name filter for proxies), `interval_minutes=0`, `enabled=true` | created source; ask the operator for per-source access mode first if not stated in their request |
 | `update_source` | `source_id` + optional names/recipe/engine/schedule/proxy_selector | revision created when recipe changes |
 | `delete_source` | `source_id` | destructive; explicit operator request only |
 | `refresh_sample` | `source_id` | runs source once, stores a sample up to 50 items; returns count/items; `extract.max_items` caps at 200 for HTML/browser and 500 for JSON/sitemap |
-| `validate_workflow` | `workflow` | `{ok, errors}` |
-| `preview_workflow` | `workflow`, `source_ids`, `inputs={}`, `sample_limit=100` | per-step counts/samples, final items metadata; evaluates full sample content and warns when `sample_limit` truncates sampled items |
+| `validate_workflow` | `workflow` | `{ok, errors, normalized_workflow, warnings, suggestions, available_step_types, examples, docs_resource}` |
+| `preview_workflow` | `workflow`, `source_ids`, `inputs={}`, `sample_limit=100` | per-step counts/samples, final items metadata, warnings/suggestions, `sample_state`, `sample_stale_sources` and `next_steps`; evaluates full sample content and warns when `sample_limit` truncates sampled items |
 | `list_jobs` | none | jobs with sources/channels/latest run |
 | `get_job` | `job_id` | job, revisions, runs |
 | `create_job` | `name`, `source_ids`, `workflow`, `description`, `channel_ids`, `dispatch_mode`, `proxy_session="rotate"` (`rotate` per request or `sticky` one proxy per job run), `interval_minutes`, `enabled` | created job |
 | `update_job` | `job_id` + optional fields including `proxy_session` | revision created when workflow changes |
 | `delete_job` | `job_id` | destructive; explicit operator request only |
-| `preview_job` | `job_id`, `workflow=""`, `inputs={}` | preview against job source samples with sample freshness/timestamps and truncation warnings |
+| `preview_job` | `job_id`, `workflow=""`, `inputs={}` | preview against job source samples with freshness/timestamps, truncation warnings, stale sample source IDs, missing-field suggestions and `next_steps` |
 | `run_job` | `job_id`, `wait=false`, `timeout=120`, `reprocess_existing=true`, `proxy_session=None` (optional per-run `rotate`/`sticky` override) | queues a manual run; default evaluates all current job items including already-stored ones; with `wait=true` correlates the result to this request and polls until success/partial/error/cancelled (or returns `timed_out=true`); otherwise poll `list_runs`/`get_run` |
 | `wait_for_run` | `run_id`, `timeout=120` | poll a run until success/partial/error/cancelled; on timeout returns the last observed run with `timed_out=true` |
 | `list_runs` | optional `job_id`, `source_id`, `limit=20` | run summaries |
@@ -93,10 +122,10 @@ fields, a previewed workflow and a job whose latest run is `success` (or
 | `list_job_results` | `job_id`, `limit=50` | latest run's selected results with full field values |
 | `export_job_results` | `job_id`, `format="csv"` | latest run's selected results as CSV or JSON text in `content` (`{job_id, run_id, format, content}`) |
 | `list_items` | optional `job_id`, `source_id`, `limit=50` | stored items with titles, content, URLs and field values |
-| `list_channels` | none | delivery channels with masked URLs, signing-secret flag, job count and last delivery/test health |
-| `create_channel` | `name`, `url`, `type="webhook"`, `mode="digest"`, `enabled=true` | creates a validated HTTPS destination; generic webhooks return a one-time `signing_secret` |
-| `update_channel` | `channel_id` + optional `name`, `url`, `type`, `mode`, `enabled` | updates a channel; changed URLs are revalidated and re-encrypted |
-| `test_channel` | `channel_id` | sends a one-off test message; returns status, HTTP code, duration, bytes and error; updates test health |
+| `list_channels` | none | delivery channels with masked destinations, signing-secret flag, job count and last delivery/test health |
+| `create_channel` | `name`, `url`, `type="webhook"` (`webhook`, `slack`, `discord`, `sftp`, `local` or `apprise`), `mode="digest"`, `enabled=true` | creates a validated destination; webhook/Slack/Discord use HTTPS, SFTP uses `sftp://user[:password]@host[:port]/dir` (optional `?key=`, `?known_hosts=`, `?host_key=SHA256:…`, `?insecure=true`, `?timeout=`), local uses `local://subfolder` or `file:///abs/path` inside the delivery volume, Apprise uses service URLs; generic webhooks return a one-time `signing_secret` |
+| `update_channel` | `channel_id` + optional `name`, `url`, `type`, `mode`, `enabled` | updates a channel; changed URLs or channel types are revalidated and re-encrypted |
+| `test_channel` | `channel_id` | sends a one-off test message/file; returns status, HTTP code (when applicable), duration, bytes and error; updates test health |
 | `rotate_channel_secret` | `channel_id` | replaces a webhook signing secret and returns the new secret once |
 | `delete_channel` | `channel_id` | destructive; explicit operator request only |
 | `list_deliveries` | optional `limit=50`, `channel_id`, `job_id` | recent delivery attempts with channel/job names, status, HTTP code, items, attempts, bytes, duration and error |
@@ -108,11 +137,12 @@ carry standard MCP annotations (`readOnlyHint`, `destructiveHint`,
 `idempotentHint`, `openWorldHint`); treat delete tools and
 `rotate_channel_secret` as destructive and confirm them with the operator
 before calling. Tool failures return an MCP error result (`isError: true`)
-whose text is `{"ok": false, "error": "...", "error_type": "..."}`; treat the
-error as authoritative, explain the category to the operator in product terms
-and fix inputs before retrying. Do not retry destructive operations. Run
-error/warning fields are sanitized while scraped item content and samples pass
-through unchanged.
+whose text is `{"ok": false, "error": "...", "error_type": "...", "hint": "...",
+"docs_resource": "...", "retryable": false}` plus `field`/`expected` when a
+specific input failed; treat the error as authoritative, explain the category
+to the operator in product terms and fix inputs before retrying. Do not retry
+destructive operations. Run error/warning fields are sanitized while scraped
+item content and samples pass through unchanged.
 
 ## Recipe reference (source)
 

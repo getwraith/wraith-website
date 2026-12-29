@@ -64,8 +64,13 @@ or `.env` is needed: internal secrets and the database are generated under
 
 3. **Build a scraper.** Ask your agent to inspect a page, confirm the source
    access mode (Tor, proxy pool, or direct), create a source, refresh a sample,
-   preview a workflow and run a job. Add signed delivery channels under
-   **Delivery** when you want results pushed to Slack, Discord or a webhook.
+   preview a workflow and run a job. Add delivery channels under **Delivery**
+   when you want results pushed to Slack, Discord or a signed webhook, uploaded
+   to SFTP, written to a folder on an attached volume, or sent through Apprise
+   services (Telegram, email, chat and more). Agents can also read the built-in
+   MCP guides/capabilities, and the CLI offers `wraith guide`,
+   `wraith capabilities`, `wraith recipe validate|probe`,
+   `wraith workflow validate|preview` and `wraith setup --write-instructions`.
 
 ### Hosting and advanced deployments
 
@@ -109,12 +114,12 @@ the operator-supplied proxy pool, see [Team, SSO and access](team-and-access.md)
 | Guide | What it covers |
 |---|---|
 | [First-time setup](setup.md) | Wizard, first admin, team invitations, SSO claiming, ownership and offboarding |
-| [Connect an agent](mcp.md) | Remote MCP endpoint, personal tokens, client setup and HTTPS hosting |
+| [Connect an agent](mcp.md) | Remote MCP endpoint, personal tokens, MCP guides/prompts/capabilities, CLI setup and HTTPS hosting |
 | [Team, SSO and access](team-and-access.md) | Roles, OIDC SSO, personal tokens, per-source egress, proxy pool and audit log |
 | [Recipes & fields](extracting-fields.md) | Source recipes, CSS/JSON extraction, custom fields, transforms and exports |
 | [Files, archives & formats](files-and-formats.md) | Per-item files stage, supported archive/document/text formats, limits, scanning and limitations |
 | [Workflows & jobs](workflow-language.md) | Workflow YAML steps, Jinja expressions, preview and job runs |
-| [Channels & delivery](delivery.md) | Signed webhooks, Slack/Discord, safe setup, retries and delivery log |
+| [Channels & delivery](delivery.md) | Signed webhooks, Slack/Discord, SFTP, local attached volume, Apprise, safe setup, retries and delivery log |
 | [Data model](entities.md) | Sources, samples, items, workflows, jobs, runs, channels and deliveries |
 | [Agent reference](agent-guide.md) | Compact MCP tool contract, canonical flow and error handling for agents |
 | [Architecture](architecture.md) | Runtime services, request flow and module boundaries (Mermaid) |
