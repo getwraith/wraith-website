@@ -13,10 +13,14 @@ Sources can fetch a per-item file or archive after discovery with the generic
 | Documents | DOCX, XLSX, PPTX, ODT, ODS, EPUB, text-based PDF | Extracts readable text in memory; no macros or embedded objects are run |
 | Structured and plain text | UTF-8 text, CSV, TSV, JSONL/NDJSON, JSON, XML | Classified/validated; XML DTD/entity attacks are rejected |
 
-Files can be merged into `content` or written to named `fields`. The built-in
-`tex_comments` transform extracts TeX comments with `file.tex:<line>: <comment>`
-references while ignoring escaped `%`, verbatim environments, inline `\verb`,
-tooling directives and separator lines (configurable).
+Files can be merged into `content` or written to named `fields`. The generic
+`extract_lines` transform extracts regex matches line by line and returns
+`filename:line: value` references (or `line: value` when no filename metadata is
+available). Its options are `pattern`, `group`, `ignore_blocks`, `ignore_inline`,
+`strip`, `skip`, `trim`, `ignore_empty`, `max_matches`, `max_chars` and
+`prefix`; Wraith core contains no TeX-specific code. The example below configures
+it for TeX comments, including escaped `%`, verbatim environments, inline
+`\verb`, tooling directives and separator lines.
 
 ## Recipe shape
 
@@ -44,14 +48,30 @@ files:
   exclude: ["**/.*"]
   mode: merge                  # or per_file
   content:
-    transform: tex_comments
+    transform: extract_lines
     options:
-      ignore_separators: true
-      max_comments: 200
+      pattern: '(?:^|[^\\])(?:\\\\)*%(?P<value>.*)$'
+      group: "value"
+      ignore_blocks:
+        - start: '\\begin\{(verbatim\*?|Verbatim|lstlisting|minted|alltt)\}'
+          end: '\\end\{(verbatim\*?|Verbatim|lstlisting|minted|alltt)\}'
+      ignore_inline:
+        - '(?<!\\)\\verb\*?([^\sA-Za-z])(.*?)\1'
+      strip: '^[%\s]+'
+      trim: true
+      ignore_empty: true
+      skip:
+        - '^(?:!TEX\b|!BIB\b|-\*-)'
+        - '^[-=_*~#.\s]{2,}$'
+      max_matches: 200
+      max_chars: 20000
   fields:
     comments:
       include: ["**/*.tex"]
-      transform: tex_comments
+      transform: extract_lines
+      options:
+        pattern: '(?:^|[^\\])(?:\\\\)*%(?P<value>.*)$'
+        group: "value"
   scan: true
   max_archive_bytes: 30000000
   max_uncompressed_bytes: 50000000
